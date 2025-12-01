@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      id="metaTitle"
+      name="title"
+      content="Smart Electric Toothbrush - My Quip"
+    />
+    <meta
+      id="metaDescription"
+      name="description"
+      content="Discover our smart electric toothbrush with advanced features for better oral care."
+    />
+    <meta
+      id="metaKeywords"
+      name="keywords"
+      content="electric toothbrush, smart toothbrush, My Quip, oral care"
+    />
+    <meta
+      id="metaOgTitle"
+      property="og:title"
+      content="Smart Electric Toothbrush - My Quip"
+    />
+    <meta
+      id="metaOgDescription"
+      property="og:description"
+      content="Discover our smart electric toothbrush with advanced features for better oral care."
+    />
+    <meta id="metaOgImage" property="og:image" content="" />
+    <title id="pageTitle">Smart Electric Toothbrush - My Quip</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "quip-blue": "#2D5C8F",
+              "quip-teal": "#00A896",
+              "quip-gray": "#F7F7F7",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="shrink-0">
+            <a href="index.html" class="text-2xl font-bold text-quip-blue"
+              >My Quip</a
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="collections.html"
+              class="text-gray-900 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Shop</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Refills</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Learn</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >About</a
+            >
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-search text-lg"></i>
+            </button>
+            <a href="login.html" class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-user text-lg"></i>
+            </a>
+            <button
+              id="wishlistBtn"
+              class="text-gray-600 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-heart text-lg"></i>
+              <span
+                id="wishlistCount"
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 text-center leading-5 hidden"
+                >0</span
+              >
+            </button>
+            <a
+              href="cart.html"
+              class="text-gray-600 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                id="cartCount"
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-quip-gray py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center text-sm text-gray-600">
+          <a href="index.html" class="hover:text-quip-blue">Home</a>
+          <i class="fas fa-chevron-right mx-2 text-xs"></i>
+          <a href="collections.html" class="hover:text-quip-blue"
+            >Electric Toothbrushes</a
+          >
+          <i class="fas fa-chevron-right mx-2 text-xs"></i>
+          <span class="text-gray-900" id="breadcrumbProduct">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Detail -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Image Gallery -->
+        <div class="space-y-4">
+          <!-- Main Image -->
+          <div class="relative overflow-hidden rounded-lg bg-quip-gray">
+            <img
+              id="mainImage"
+              src=""
+              alt=""
+              class="w-full h-[600px] object-cover"
+            />
+            <button
+              id="wishlistProductBtn"
+              class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+            >
+              <i
+                id="wishlistIcon"
+                class="far fa-heart text-2xl text-gray-600"
+              ></i>
+            </button>
+          </div>
+
+          <!-- Thumbnail Gallery -->
+          <div class="grid grid-cols-4 gap-4" id="thumbnailGallery">
+            <!-- Thumbnails will be loaded here -->
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div>
+          <h1 id="productName" class="text-4xl font-bold text-gray-900 mb-4">
+            Loading...
+          </h1>
+
+          <div class="flex items-center space-x-4 mb-6">
+            <div class="flex items-center">
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+              <span class="ml-2 text-sm text-gray-600"
+                >(4.8) 2,451 reviews</span
+              >
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <p id="productPrice" class="text-3xl font-bold text-gray-900">
+              $40
+            </p>
+            <p class="text-sm text-gray-600 mt-1">
+              Free shipping on orders over $35
+            </p>
+          </div>
+
+          <div id="productExcerpt" class="text-gray-700 mb-8">
+            Loading product description...
+          </div>
+
+          <!-- Color Selector -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-900 mb-3">
+              Color: <span id="selectedColorName">Slate</span>
+            </label>
+            <div class="flex space-x-3" id="colorOptions">
+              <!-- Color options will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Quantity Selector -->
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-gray-900 mb-3"
+              >Quantity</label
+            >
+            <div class="flex items-center space-x-4">
+              <button
+                id="decreaseQty"
+                class="w-10 h-10 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                <i class="fas fa-minus text-sm"></i>
+              </button>
+              <span id="quantity" class="text-xl font-semibold w-12 text-center"
+                >1</span
+              >
+              <button
+                id="increaseQty"
+                class="w-10 h-10 border border-gray-300 rounded-lg hover:bg-gray-100 transition-colors"
+              >
+                <i class="fas fa-plus text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <button
+            id="addToCartBtn"
+            class="w-full bg-quip-blue text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors mb-4"
+          >
+            Add to Cart
+          </button>
+
+          <!-- Add to Wishlist Button -->
+          <button
+            id="addToWishlistBtn"
+            class="w-full border-2 border-gray-300 text-gray-900 py-4 rounded-lg font-semibold hover:border-quip-blue hover:text-quip-blue transition-colors mb-8"
+          >
+            <i class="far fa-heart mr-2"></i>
+            Add to Wishlist
+          </button>
+
+          <!-- Features List -->
+          <div class="border-t border-gray-200 pt-6">
+            <h3 class="font-semibold text-gray-900 mb-4">Key Features</h3>
+            <ul class="space-y-3" id="featuresList">
+              <li class="flex items-start">
+                <i class="fas fa-check text-quip-teal mt-1 mr-3"></i>
+                <span class="text-gray-700"
+                  >Gentle sonic vibrations for effective cleaning</span
+                >
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check text-quip-teal mt-1 mr-3"></i>
+                <span class="text-gray-700"
+                  >Built-in 2-minute timer with 30-second pulses</span
+                >
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check text-quip-teal mt-1 mr-3"></i>
+                <span class="text-gray-700">Waterproof and shower-safe</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check text-quip-teal mt-1 mr-3"></i>
+                <span class="text-gray-700"
+                  >3-month battery life on single charge</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description Tabs -->
+      <div class="mt-16">
+        <div class="border-b border-gray-200">
+          <nav class="flex space-x-8">
+            <button
+              class="tab-btn border-b-2 border-quip-blue text-quip-blue px-1 py-4 font-semibold"
+              data-tab="description"
+            >
+              Description
+            </button>
+            <button
+              class="tab-btn border-b-2 border-transparent text-gray-600 hover:text-gray-900 px-1 py-4 font-semibold"
+              data-tab="specifications"
+            >
+              Specifications
+            </button>
+            <button
+              class="tab-btn border-b-2 border-transparent text-gray-600 hover:text-gray-900 px-1 py-4 font-semibold"
+              data-tab="reviews"
+            >
+              Reviews (2,451)
+            </button>
+            <button
+              class="tab-btn border-b-2 border-transparent text-gray-600 hover:text-gray-900 px-1 py-4 font-semibold"
+              data-tab="shipping"
+            >
+              Shipping & Returns
+            </button>
+          </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="py-8">
+          <!-- Description Tab -->
+          <div id="descriptionTab" class="tab-content">
+            <div id="productDescription" class="prose max-w-none text-gray-700">
+              Loading full description...
+            </div>
+          </div>
+
+          <!-- Specifications Tab -->
+          <div id="specificationsTab" class="tab-content hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Dimensions</h4>
+                <p class="text-gray-700">9.5" x 1" x 1"</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Weight</h4>
+                <p class="text-gray-700">2.1 oz</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Battery Life</h4>
+                <p class="text-gray-700">3 months (2x daily use)</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Charging</h4>
+                <p class="text-gray-700">USB-C rechargeable</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Motor Type</h4>
+                <p class="text-gray-700">Sonic vibration</p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Waterproof</h4>
+                <p class="text-gray-700">IPX7 rated</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews Tab -->
+          <div id="reviewsTab" class="tab-content hidden">
+            <div class="space-y-6">
+              <div class="border-b border-gray-200 pb-6">
+                <div class="flex items-center mb-2">
+                  <div class="flex text-yellow-400 mr-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <span class="font-semibold text-gray-900">John D.</span>
+                  <span class="text-gray-500 text-sm ml-2">- 2 weeks ago</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-2">
+                  Best toothbrush I've ever used!
+                </h4>
+                <p class="text-gray-700">
+                  The smart features and gentle vibrations make brushing so much
+                  easier. My dentist noticed the difference!
+                </p>
+              </div>
+              <div class="border-b border-gray-200 pb-6">
+                <div class="flex items-center mb-2">
+                  <div class="flex text-yellow-400 mr-2">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                  </div>
+                  <span class="font-semibold text-gray-900">Sarah M.</span>
+                  <span class="text-gray-500 text-sm ml-2">- 1 month ago</span>
+                </div>
+                <h4 class="font-semibold text-gray-900 mb-2">
+                  Love the design!
+                </h4>
+                <p class="text-gray-700">
+                  Sleek, modern, and actually works great. The battery lasts
+                  forever and it's so easy to use.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Tab -->
+          <div id="shippingTab" class="tab-content hidden">
+            <div class="space-y-6">
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Shipping</h4>
+                <p class="text-gray-700">
+                  Free standard shipping on orders over $35. Orders typically
+                  arrive within 5-7 business days.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Returns</h4>
+                <p class="text-gray-700">
+                  We offer a 30-day money-back guarantee. If you're not
+                  satisfied, return your product for a full refund.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-2">Warranty</h4>
+                <p class="text-gray-700">
+                  All electric toothbrushes come with a 1-year limited warranty
+                  covering manufacturing defects.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">My Quip</h3>
+            <p class="text-gray-400 text-sm">
+              Simple, affordable oral care designed to make good habits easy.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Shop</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="collections.html" class="hover:text-white"
+                  >Electric Toothbrushes</a
+                >
+              </li>
+              <li><a href="#" class="hover:text-white">Refills</a></li>
+              <li><a href="#" class="hover:text-white">Accessories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Support</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">FAQ</a></li>
+              <li><a href="#" class="hover:text-white">Contact Us</a></li>
+              <li><a href="#" class="hover:text-white">Warranty</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Company</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Reviews</a></li>
+              <li><a href="#" class="hover:text-white">Sustainability</a></li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400"
+        >
+          <p>&copy; 2024 My Quip. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Sample product data
+      const productData = {
+        "smart-electric-toothbrush-slate": {
+          id: 1,
+          name: "Smart Electric Toothbrush - Slate",
+          slug: "smart-electric-toothbrush-slate",
+          price: 40,
+          color: "Slate",
+          colorCode: "#4A5568",
+          excerpt:
+            "Our most advanced electric toothbrush with smart features and sonic technology for a superior clean.",
+          description:
+            "Experience the future of oral care with our Smart Electric Toothbrush. Featuring gentle sonic vibrations, a built-in 2-minute timer, and smart pressure sensors, this toothbrush helps you achieve a dentist-quality clean at home. The sleek design fits comfortably in your hand and the long-lasting battery means you can go months between charges.",
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/slate.jpg",
+          images: [
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/slate.jpg",
+              type: "main",
+            },
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/slate-angle.jpg",
+              type: "gallery",
+            },
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/slate-detail.jpg",
+              type: "gallery",
+            },
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/slate-inuse.jpg",
+              type: "gallery",
+            },
+          ],
+          relatedColors: [
+            {
+              name: "Slate",
+              slug: "smart-electric-toothbrush-slate",
+              color: "#4A5568",
+            },
+            {
+              name: "Copper",
+              slug: "smart-electric-toothbrush-copper",
+              color: "#B87333",
+            },
+            {
+              name: "Black",
+              slug: "smart-electric-toothbrush-black",
+              color: "#000000",
+            },
+          ],
+        },
+        "smart-electric-toothbrush-copper": {
+          id: 2,
+          name: "Smart Electric Toothbrush - Copper",
+          slug: "smart-electric-toothbrush-copper",
+          price: 40,
+          color: "Copper",
+          colorCode: "#B87333",
+          excerpt:
+            "Our most advanced electric toothbrush with smart features and sonic technology for a superior clean.",
+          description:
+            "Experience the future of oral care with our Smart Electric Toothbrush in elegant copper. Featuring gentle sonic vibrations, a built-in 2-minute timer, and smart pressure sensors.",
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/copper.jpg",
+          images: [
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/copper.jpg",
+              type: "main",
+            },
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/copper-angle.jpg",
+              type: "gallery",
+            },
+            {
+              url: "https://cdn.sanity.io/images/v07k2ft6/production/copper-detail.jpg",
+              type: "gallery",
+            },
+          ],
+          relatedColors: [
+            {
+              name: "Slate",
+              slug: "smart-electric-toothbrush-slate",
+              color: "#4A5568",
+            },
+            {
+              name: "Copper",
+              slug: "smart-electric-toothbrush-copper",
+              color: "#B87333",
+            },
+            {
+              name: "Black",
+              slug: "smart-electric-toothbrush-black",
+              color: "#000000",
+            },
+          ],
+        },
+      };
+
+      let currentProduct = null;
+      let currentQuantity = 1;
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const slug = urlParams.get("slug") || "smart-electric-toothbrush-slate";
+
+        loadProduct(slug);
+        setupEventListeners();
+        updateWishlistCount();
+        updateCartCount();
+      });
+
+      function loadProduct(slug) {
+        currentProduct =
+          productData[slug] || productData["smart-electric-toothbrush-slate"];
+
+        // Update meta tags
+        updateMetaTags();
+
+        // Update product info
+        document.getElementById("productName").textContent =
+          currentProduct.name;
+        document.getElementById(
+          "productPrice"
+        ).textContent = `$${currentProduct.price}`;
+        document.getElementById("productExcerpt").textContent =
+          currentProduct.excerpt;
+        document.getElementById("productDescription").textContent =
+          currentProduct.description;
+        document.getElementById("breadcrumbProduct").textContent =
+          currentProduct.name;
+        document.getElementById("selectedColorName").textContent =
+          currentProduct.color;
+
+        // Update main image
+        document.getElementById("mainImage").src = currentProduct.images[0].url;
+        document.getElementById("mainImage").alt = currentProduct.name;
+
+        // Update thumbnail gallery
+        renderThumbnails();
+
+        // Update color options
+        renderColorOptions();
+
+        // Update wishlist button state
+        updateWishlistButton();
+      }
+
+      function updateMetaTags() {
+        document.getElementById(
+          "pageTitle"
+        ).textContent = `${currentProduct.name} - My Quip`;
+        document
+          .getElementById("metaTitle")
+          .setAttribute("content", `${currentProduct.name} - My Quip`);
+        document
+          .getElementById("metaDescription")
+          .setAttribute("content", currentProduct.excerpt);
+        document
+          .getElementById("metaKeywords")
+          .setAttribute(
+            "content",
+            `${currentProduct.name}, electric toothbrush, My Quip, oral care`
+          );
+        document
+          .getElementById("metaOgTitle")
+          .setAttribute("content", `${currentProduct.name} - My Quip`);
+        document
+          .getElementById("metaOgDescription")
+          .setAttribute("content", currentProduct.excerpt);
+        document
+          .getElementById("metaOgImage")
+          .setAttribute("content", currentProduct.thumbnail);
+      }
+
+      function renderThumbnails() {
+        const gallery = document.getElementById("thumbnailGallery");
+        gallery.innerHTML = currentProduct.images
+          .map(
+            (img, index) => `
+                <button onclick="changeMainImage('${img.url}')" class="border-2 border-transparent hover:border-quip-blue rounded-lg overflow-hidden transition-colors">
+                    <img src="${img.url}" alt="${currentProduct.name}" class="w-full h-24 object-cover">
+                </button>
+            `
+          )
+          .join("");
+      }
+
+      function renderColorOptions() {
+        const colorOptions = document.getElementById("colorOptions");
+        colorOptions.innerHTML = currentProduct.relatedColors
+          .map((color) => {
+            const isActive = color.slug === currentProduct.slug;
+            return `
+                    <button 
+                        onclick="changeColor('${color.slug}')" 
+                        class="w-12 h-12 rounded-full border-2 ${
+                          isActive
+                            ? "border-quip-blue ring-2 ring-quip-blue ring-offset-2"
+                            : "border-gray-300"
+                        } hover:border-quip-blue transition-all"
+                        style="background-color: ${color.color}"
+                        title="${color.name}"
+                    ></button>
+                `;
+          })
+          .join("");
+      }
+
+      function changeMainImage(url) {
+        document.getElementById("mainImage").src = url;
+      }
+
+      function changeColor(slug) {
+        window.location.href = `product-detail.html?slug=${slug}`;
+      }
+
+      function setupEventListeners() {
+        // Quantity controls
+        document.getElementById("increaseQty").addEventListener("click", () => {
+          currentQuantity++;
+          document.getElementById("quantity").textContent = currentQuantity;
+        });
+
+        document.getElementById("decreaseQty").addEventListener("click", () => {
+          if (currentQuantity > 1) {
+            currentQuantity--;
+            document.getElementById("quantity").textContent = currentQuantity;
+          }
+        });
+
+        // Add to cart
+        document
+          .getElementById("addToCartBtn")
+          .addEventListener("click", addToCart);
+
+        // Wishlist buttons
+        document
+          .getElementById("addToWishlistBtn")
+          .addEventListener("click", toggleWishlistProduct);
+        document
+          .getElementById("wishlistProductBtn")
+          .addEventListener("click", toggleWishlistProduct);
+        document.getElementById("wishlistBtn").addEventListener("click", () => {
+          window.location.href = "cart.html?tab=wishlist";
+        });
+
+        // Tabs
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+      }
+
+      function addToCart() {
+        const cartItem = {
+          productId: currentProduct.id,
+          slug: currentProduct.slug,
+          name: currentProduct.name,
+          price: currentProduct.price,
+          quantity: currentQuantity,
+          image: currentProduct.thumbnail,
+        };
+
+        const existingIndex = cart.findIndex(
+          (item) => item.productId === currentProduct.id
+        );
+        if (existingIndex > -1) {
+          cart[existingIndex].quantity += currentQuantity;
+        } else {
+          cart.push(cartItem);
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+
+        // Show feedback
+        alert(`Added ${currentQuantity} ${currentProduct.name} to cart!`);
+        currentQuantity = 1;
+        document.getElementById("quantity").textContent = 1;
+      }
+
+      function toggleWishlistProduct() {
+        const index = wishlist.indexOf(currentProduct.id);
+        if (index > -1) {
+          wishlist.splice(index, 1);
+        } else {
+          wishlist.push(currentProduct.id);
+        }
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        updateWishlistCount();
+        updateWishlistButton();
+      }
+
+      function updateWishlistButton() {
+        const isInWishlist = wishlist.includes(currentProduct.id);
+        const icon = document.getElementById("wishlistIcon");
+        const btn = document.getElementById("addToWishlistBtn");
+
+        if (isInWishlist) {
+          icon.className = "fas fa-heart text-2xl text-red-500";
+          btn.innerHTML =
+            '<i class="fas fa-heart mr-2"></i>Remove from Wishlist';
+        } else {
+          icon.className = "far fa-heart text-2xl text-gray-600";
+          btn.innerHTML = '<i class="far fa-heart mr-2"></i>Add to Wishlist';
+        }
+      }
+
+      function updateWishlistCount() {
+        const count = wishlist.length;
+        const badge = document.getElementById("wishlistCount");
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+
+      function updateCartCount() {
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const badge = document.getElementById("cartCount");
+        if (count > 0) {
+          badge.textContent = count;
+        } else {
+          badge.textContent = "0";
+        }
+      }
+
+      function switchTab(tabName) {
+        // Update tab buttons
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          if (btn.dataset.tab === tabName) {
+            btn.classList.remove("border-transparent", "text-gray-600");
+            btn.classList.add("border-quip-blue", "text-quip-blue");
+          } else {
+            btn.classList.remove("border-quip-blue", "text-quip-blue");
+            btn.classList.add("border-transparent", "text-gray-600");
+          }
+        });
+
+        // Update tab content
+        document.querySelectorAll(".tab-content").forEach((content) => {
+          content.classList.add("hidden");
+        });
+        document.getElementById(`${tabName}Tab`).classList.remove("hidden");
+      }
+    </script>
+  </body>
+</html>

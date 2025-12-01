@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart - My Quip</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "quip-blue": "#2D5C8F",
+              "quip-teal": "#00A896",
+              "quip-gray": "#F7F7F7",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="font-sans antialiased bg-quip-gray">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="shrink-0">
+            <a href="index.html" class="text-2xl font-bold text-quip-blue"
+              >My Quip</a
+            >
+          </div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="collections.html"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Shop</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Refills</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Learn</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >About</a
+            >
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-search text-lg"></i>
+            </button>
+            <a href="login.html" class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-user text-lg"></i>
+            </a>
+            <button
+              id="wishlistBtn"
+              class="text-gray-600 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-heart text-lg"></i>
+              <span
+                id="wishlistCount"
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 items-center justify-center text-center leading-5 hidden"
+                >0</span
+              >
+            </button>
+            <a
+              href="cart.html"
+              class="text-gray-900 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                id="cartCount"
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Tabs -->
+      <div class="mb-8">
+        <div class="border-b border-gray-300">
+          <nav class="flex space-x-8">
+            <button
+              id="cartTab"
+              class="tab-button border-b-2 border-quip-blue text-quip-blue px-1 py-4 font-semibold text-lg"
+            >
+              <i class="fas fa-shopping-cart mr-2"></i>
+              Shopping Cart (<span id="cartTabCount">0</span>)
+            </button>
+            <button
+              id="wishlistTab"
+              class="tab-button border-b-2 border-transparent text-gray-600 hover:text-gray-900 px-1 py-4 font-semibold text-lg"
+            >
+              <i class="fas fa-heart mr-2"></i>
+              Wishlist (<span id="wishlistTabCount">0</span>)
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Cart/Wishlist Items -->
+        <div class="lg:col-span-2">
+          <!-- Cart Content -->
+          <div id="cartContent">
+            <div id="cartItems" class="space-y-4">
+              <!-- Cart items will be loaded here -->
+            </div>
+
+            <!-- Empty Cart State -->
+            <div
+              id="emptyCart"
+              class="bg-white rounded-lg p-12 text-center hidden"
+            >
+              <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+              <h3 class="text-2xl font-semibold text-gray-900 mb-2">
+                Your cart is empty
+              </h3>
+              <p class="text-gray-600 mb-6">
+                Add some products to get started!
+              </p>
+              <a
+                href="collections.html"
+                class="inline-block bg-quip-blue text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Shop Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Wishlist Content -->
+          <div id="wishlistContent" class="hidden">
+            <div id="wishlistItems" class="space-y-4">
+              <!-- Wishlist items will be loaded here -->
+            </div>
+
+            <!-- Empty Wishlist State -->
+            <div
+              id="emptyWishlist"
+              class="bg-white rounded-lg p-12 text-center hidden"
+            >
+              <i class="fas fa-heart text-6xl text-gray-300 mb-4"></i>
+              <h3 class="text-2xl font-semibold text-gray-900 mb-2">
+                Your wishlist is empty
+              </h3>
+              <p class="text-gray-600 mb-6">
+                Save your favorite products for later!
+              </p>
+              <a
+                href="collections.html"
+                class="inline-block bg-quip-blue text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
+              >
+                Browse Products
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary (only shown for cart) -->
+        <div class="lg:col-span-1">
+          <div id="orderSummary" class="bg-white rounded-lg p-6 sticky top-24">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Order Summary</h2>
+
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between text-gray-700">
+                <span>Subtotal</span>
+                <span id="subtotal" class="font-semibold">$0.00</span>
+              </div>
+              <div class="flex justify-between text-gray-700">
+                <span>Shipping</span>
+                <span id="shipping" class="font-semibold">FREE</span>
+              </div>
+              <div class="flex justify-between text-gray-700">
+                <span>Tax (estimated)</span>
+                <span id="tax" class="font-semibold">$0.00</span>
+              </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-4 mb-6">
+              <div class="flex justify-between text-xl font-bold text-gray-900">
+                <span>Total</span>
+                <span id="total">$0.00</span>
+              </div>
+            </div>
+
+            <button
+              id="checkoutBtn"
+              class="w-full bg-quip-blue text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors mb-4"
+            >
+              Proceed to Checkout
+            </button>
+
+            <a
+              href="collections.html"
+              class="block text-center text-quip-blue hover:underline"
+            >
+              Continue Shopping
+            </a>
+
+            <!-- Free Shipping Notice -->
+            <div class="mt-6 p-4 bg-quip-gray rounded-lg">
+              <div class="flex items-start">
+                <i
+                  class="fas fa-shipping-fast text-quip-teal text-xl mr-3 mt-1"
+                ></i>
+                <div>
+                  <p class="text-sm font-semibold text-gray-900">
+                    Free Shipping
+                  </p>
+                  <p class="text-xs text-gray-600 mt-1">On orders over $35</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wishlist Summary (shown for wishlist) -->
+          <div
+            id="wishlistSummary"
+            class="bg-white rounded-lg p-6 sticky top-24 hidden"
+          >
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Wishlist</h2>
+            <p class="text-gray-600 mb-6">
+              Save items you love and add them to your cart when ready.
+            </p>
+
+            <a
+              href="collections.html"
+              class="block w-full text-center bg-quip-blue text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+            >
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">My Quip</h3>
+            <p class="text-gray-400 text-sm">
+              Simple, affordable oral care designed to make good habits easy.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Shop</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="collections.html" class="hover:text-white"
+                  >Electric Toothbrushes</a
+                >
+              </li>
+              <li><a href="#" class="hover:text-white">Refills</a></li>
+              <li><a href="#" class="hover:text-white">Accessories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Support</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">FAQ</a></li>
+              <li><a href="#" class="hover:text-white">Contact Us</a></li>
+              <li><a href="#" class="hover:text-white">Warranty</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Company</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Reviews</a></li>
+              <li><a href="#" class="hover:text-white">Sustainability</a></li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400"
+        >
+          <p>&copy; 2024 My Quip. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Sample product data (should match with other pages)
+      const allProducts = {
+        1: {
+          id: 1,
+          name: "Smart Electric Toothbrush - Slate",
+          slug: "smart-electric-toothbrush-slate",
+          price: 40,
+          image: "https://cdn.sanity.io/images/v07k2ft6/production/slate.jpg",
+        },
+        2: {
+          id: 2,
+          name: "Smart Electric Toothbrush - Copper",
+          slug: "smart-electric-toothbrush-copper",
+          price: 40,
+          image: "https://cdn.sanity.io/images/v07k2ft6/production/copper.jpg",
+        },
+        3: {
+          id: 3,
+          name: "Smart Electric Toothbrush - Black",
+          slug: "smart-electric-toothbrush-black",
+          price: 40,
+          image: "https://cdn.sanity.io/images/v07k2ft6/production/black.jpg",
+        },
+        4: {
+          id: 4,
+          name: "Electric Toothbrush - White",
+          slug: "electric-toothbrush-white",
+          price: 25,
+          image: "https://cdn.sanity.io/images/v07k2ft6/production/white.jpg",
+        },
+        5: {
+          id: 5,
+          name: "Electric Toothbrush - Pink",
+          slug: "electric-toothbrush-pink",
+          price: 25,
+          image: "https://cdn.sanity.io/images/v07k2ft6/production/pink.jpg",
+        },
+        6: {
+          id: 6,
+          name: "Kids Electric Toothbrush",
+          slug: "kids-electric-toothbrush",
+          price: 25,
+          image: "https://cdn.sanity.io/images/v07k2ft6/production/kids.jpg",
+        },
+      };
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      let currentTab = "cart";
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        // Check URL for tab parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const tab = urlParams.get("tab");
+        if (tab === "wishlist") {
+          switchToTab("wishlist");
+        } else {
+          switchToTab("cart");
+        }
+
+        setupEventListeners();
+        updateAllCounts();
+      });
+
+      function setupEventListeners() {
+        document
+          .getElementById("cartTab")
+          .addEventListener("click", () => switchToTab("cart"));
+        document
+          .getElementById("wishlistTab")
+          .addEventListener("click", () => switchToTab("wishlist"));
+        document
+          .getElementById("checkoutBtn")
+          .addEventListener("click", checkout);
+        document
+          .getElementById("wishlistBtn")
+          .addEventListener("click", () => switchToTab("wishlist"));
+      }
+
+      function switchToTab(tab) {
+        currentTab = tab;
+
+        // Update tab buttons
+        const cartTabBtn = document.getElementById("cartTab");
+        const wishlistTabBtn = document.getElementById("wishlistTab");
+
+        if (tab === "cart") {
+          cartTabBtn.classList.remove("border-transparent", "text-gray-600");
+          cartTabBtn.classList.add("border-quip-blue", "text-quip-blue");
+          wishlistTabBtn.classList.remove("border-quip-blue", "text-quip-blue");
+          wishlistTabBtn.classList.add("border-transparent", "text-gray-600");
+
+          document.getElementById("cartContent").classList.remove("hidden");
+          document.getElementById("wishlistContent").classList.add("hidden");
+          document.getElementById("orderSummary").classList.remove("hidden");
+          document.getElementById("wishlistSummary").classList.add("hidden");
+
+          renderCart();
+        } else {
+          wishlistTabBtn.classList.remove(
+            "border-transparent",
+            "text-gray-600"
+          );
+          wishlistTabBtn.classList.add("border-quip-blue", "text-quip-blue");
+          cartTabBtn.classList.remove("border-quip-blue", "text-quip-blue");
+          cartTabBtn.classList.add("border-transparent", "text-gray-600");
+
+          document.getElementById("cartContent").classList.add("hidden");
+          document.getElementById("wishlistContent").classList.remove("hidden");
+          document.getElementById("orderSummary").classList.add("hidden");
+          document.getElementById("wishlistSummary").classList.remove("hidden");
+
+          renderWishlist();
+        }
+      }
+
+      function renderCart() {
+        const cartItemsContainer = document.getElementById("cartItems");
+        const emptyCart = document.getElementById("emptyCart");
+
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = "";
+          emptyCart.classList.remove("hidden");
+          updateOrderSummary();
+          return;
+        }
+
+        emptyCart.classList.add("hidden");
+
+        cartItemsContainer.innerHTML = cart
+          .map(
+            (item, index) => `
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <div class="flex gap-6">
+                        <a href="product-detail.html?slug=${
+                          item.slug
+                        }" class="flex-shrink-0">
+                            <img src="${item.image}" alt="${
+              item.name
+            }" class="w-32 h-32 object-cover rounded-lg">
+                        </a>
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <div>
+                                    <a href="product-detail.html?slug=${
+                                      item.slug
+                                    }">
+                                        <h3 class="text-lg font-semibold text-gray-900 hover:text-quip-blue">${
+                                          item.name
+                                        }</h3>
+                                    </a>
+                                    <p class="text-gray-600 mt-1">Price: $${
+                                      item.price
+                                    }</p>
+                                </div>
+                                <button onclick="removeFromCart(${index})" class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="fas fa-trash text-xl"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="flex items-center justify-between mt-4">
+                                <div class="flex items-center space-x-4">
+                                    <button onclick="decreaseQuantity(${index})" class="w-8 h-8 border border-gray-300 rounded hover:bg-gray-100 transition-colors">
+                                        <i class="fas fa-minus text-xs"></i>
+                                    </button>
+                                    <span class="text-lg font-semibold w-8 text-center">${
+                                      item.quantity
+                                    }</span>
+                                    <button onclick="increaseQuantity(${index})" class="w-8 h-8 border border-gray-300 rounded hover:bg-gray-100 transition-colors">
+                                        <i class="fas fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                                <p class="text-xl font-bold text-gray-900">$${(
+                                  item.price * item.quantity
+                                ).toFixed(2)}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `
+          )
+          .join("");
+
+        updateOrderSummary();
+      }
+
+      function renderWishlist() {
+        const wishlistItemsContainer = document.getElementById("wishlistItems");
+        const emptyWishlist = document.getElementById("emptyWishlist");
+
+        if (wishlist.length === 0) {
+          wishlistItemsContainer.innerHTML = "";
+          emptyWishlist.classList.remove("hidden");
+          return;
+        }
+
+        emptyWishlist.classList.add("hidden");
+
+        wishlistItemsContainer.innerHTML = wishlist
+          .map((productId) => {
+            const product = allProducts[productId];
+            if (!product) return "";
+
+            return `
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex gap-6">
+                            <a href="product-detail.html?slug=${product.slug}" class="flex-shrink-0">
+                                <img src="${product.image}" alt="${product.name}" class="w-32 h-32 object-cover rounded-lg">
+                            </a>
+                            <div class="flex-1">
+                                <div class="flex justify-between">
+                                    <div>
+                                        <a href="product-detail.html?slug=${product.slug}">
+                                            <h3 class="text-lg font-semibold text-gray-900 hover:text-quip-blue">${product.name}</h3>
+                                        </a>
+                                        <p class="text-xl font-bold text-gray-900 mt-2">$${product.price}</p>
+                                    </div>
+                                    <button onclick="removeFromWishlist(${productId})" class="text-gray-400 hover:text-red-500 transition-colors">
+                                        <i class="fas fa-trash text-xl"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex gap-3 mt-4">
+                                    <button onclick="moveToCart(${productId})" class="flex-1 bg-quip-blue text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        <i class="fas fa-shopping-cart mr-2"></i>
+                                        Add to Cart
+                                    </button>
+                                    <a href="product-detail.html?slug=${product.slug}" class="flex-1 border-2 border-gray-300 text-gray-900 py-2 rounded-lg hover:border-quip-blue hover:text-quip-blue transition-colors text-center">
+                                        View Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function increaseQuantity(index) {
+        cart[index].quantity++;
+        saveCart();
+        renderCart();
+        updateAllCounts();
+      }
+
+      function decreaseQuantity(index) {
+        if (cart[index].quantity > 1) {
+          cart[index].quantity--;
+          saveCart();
+          renderCart();
+          updateAllCounts();
+        }
+      }
+
+      function removeFromCart(index) {
+        if (confirm("Remove this item from cart?")) {
+          cart.splice(index, 1);
+          saveCart();
+          renderCart();
+          updateAllCounts();
+        }
+      }
+
+      function removeFromWishlist(productId) {
+        if (confirm("Remove this item from wishlist?")) {
+          const index = wishlist.indexOf(productId);
+          if (index > -1) {
+            wishlist.splice(index, 1);
+            saveWishlist();
+            renderWishlist();
+            updateAllCounts();
+          }
+        }
+      }
+
+      function moveToCart(productId) {
+        const product = allProducts[productId];
+        if (!product) return;
+
+        const cartItem = {
+          productId: product.id,
+          slug: product.slug,
+          name: product.name,
+          price: product.price,
+          quantity: 1,
+          image: product.image,
+        };
+
+        const existingIndex = cart.findIndex(
+          (item) => item.productId === product.id
+        );
+        if (existingIndex > -1) {
+          cart[existingIndex].quantity++;
+        } else {
+          cart.push(cartItem);
+        }
+
+        // Remove from wishlist
+        const wishlistIndex = wishlist.indexOf(productId);
+        if (wishlistIndex > -1) {
+          wishlist.splice(wishlistIndex, 1);
+        }
+
+        saveCart();
+        saveWishlist();
+        renderWishlist();
+        updateAllCounts();
+
+        alert("Item moved to cart!");
+      }
+
+      function updateOrderSummary() {
+        const subtotal = cart.reduce(
+          (sum, item) => sum + item.price * item.quantity,
+          0
+        );
+        const tax = subtotal * 0.1; // 10% tax
+        const total = subtotal + tax;
+
+        document.getElementById("subtotal").textContent = `$${subtotal.toFixed(
+          2
+        )}`;
+        document.getElementById("tax").textContent = `$${tax.toFixed(2)}`;
+        document.getElementById("total").textContent = `$${total.toFixed(2)}`;
+
+        if (subtotal < 35) {
+          document.getElementById("shipping").textContent = "$5.00";
+        } else {
+          document.getElementById("shipping").textContent = "FREE";
+        }
+      }
+
+      function updateAllCounts() {
+        // Cart count in nav
+        const cartItemCount = cart.reduce(
+          (sum, item) => sum + item.quantity,
+          0
+        );
+        document.getElementById("cartCount").textContent = cartItemCount;
+
+        // Wishlist count in nav
+        const wishlistItemCount = wishlist.length;
+        const wishlistBadge = document.getElementById("wishlistCount");
+        if (wishlistItemCount > 0) {
+          wishlistBadge.textContent = wishlistItemCount;
+          wishlistBadge.classList.remove("hidden");
+        } else {
+          wishlistBadge.classList.add("hidden");
+        }
+
+        // Tab counts
+        document.getElementById("cartTabCount").textContent = cart.length;
+        document.getElementById("wishlistTabCount").textContent =
+          wishlist.length;
+      }
+
+      function saveCart() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+      }
+
+      function saveWishlist() {
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      }
+
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Your cart is empty!");
+          return;
+        }
+        alert("Checkout functionality will be implemented in Next.js version!");
+      }
+    </script>
+  </body>
+</html>
