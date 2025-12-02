@@ -1,22 +1,40 @@
-import Image from "next/image";
-import StarRating from "./StarRating";
+"use client";
 
-export default function FeaturedProductCard() {
+import Image from "next/image";
+import swal from "sweetalert2";
+
+import StarRating from "./StarRating";
+import { ProductType } from "@/types";
+
+export default function FeaturedProductCard({
+  product,
+}: {
+  product: ProductType;
+}) {
+  const handleAddToWishlist = (productName: string) => {
+    // Implementasi penambahan ke wishlist
+    console.log(`Added ${productName} to wishlist!`);
+  };
+
+  const handleQuickAdd = () => {
+    swal.fire("Info", "This feature is under development.", "info");
+  };
+
   return (
     <div className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300">
       <div className="relative aspect-square overflow-hidden bg-gray-100">
         {/* Main Image */}
         <Image
-          src="https://www.getquip.com/cdn/shop/files/2501_MKT_Ultra_PDP_ProductImg_Hero_Dusk_1.jpg?width=600"
-          alt="Ultra Smart Sonic Toothbrush"
+          src={product?.thumbnail || ""}
+          alt={product?.name || ""}
           className="w-full h-full object-cover group-hover:opacity-0 transition-opacity duration-300"
           width={600}
           height={600}
         />
         {/* Hover Image */}
         <Image
-          src="https://www.getquip.com/cdn/shop/files/2501_MKT_Ultra_PDP_ProductImg_Model_Dusk_Stone_2.jpg?width=600"
-          alt="Ultra Smart Sonic Toothbrush - Hover"
+          src={product?.images[1]?.url || ""}
+          alt={product?.name || ""}
           className="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           width={600}
           height={600}
@@ -28,7 +46,10 @@ export default function FeaturedProductCard() {
           </span>
         </div> */}
         {/* Wishlist Button */}
-        <button className="absolute top-3 right-3 bg-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-gray-100">
+        <button
+          onClick={() => handleAddToWishlist(product.name)}
+          className="absolute top-3 right-3 bg-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-gray-100"
+        >
           <svg
             className="w-5 h-5 text-gray-700"
             fill="none"
@@ -44,13 +65,13 @@ export default function FeaturedProductCard() {
           </svg>
         </button>
       </div>
-      <div className="p-5">
+      <div className="p-5 h-58 flex flex-col justify-between">
         <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
           <a
             href="/static/product-detail.html"
             className="hover:text-quip-blue transition-colors"
           >
-            Ultra™ Next Generation Smart Sonic Electric Toothbrush
+            {product?.name}
           </a>
         </h3>
         <div className="flex items-center mb-3">
@@ -70,10 +91,15 @@ export default function FeaturedProductCard() {
         </div>
         <div className="flex items-center justify-between mb-4">
           <span className="text-sm text-gray-500">Starting at</span>
-          <span className="text-2xl font-bold text-gray-900">$100.00</span>
+          <span className="text-2xl font-bold text-gray-900">
+            ${product.price.toFixed(2)}
+          </span>
         </div>
         {/* Quick Add Button */}
-        <button className="w-full bg-quip-blue text-white font-semibold py-3 rounded-lg hover:bg-blue-800 transition-all transform hover:scale-105">
+        <button
+          onClick={() => handleQuickAdd()}
+          className="w-full bg-quip-blue text-white font-semibold py-3 rounded-lg hover:bg-blue-800 transition-all transform hover:scale-105"
+        >
           Quick Add
         </button>
       </div>
