@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent } from "react";
+import { FormEvent, useState } from "react";
 
 export default function RegisterPage() {
-  const handleRegister = (e: FormEvent<HTMLFormElement>) => {
+  const [error, setError] = useState<string | null>(null);
+
+  const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
     const data = {
-      firstName: formData.get("firstName"),
-      lastName: formData.get("lastName"),
+      fullname: formData.get("fullname"),
+      username: formData.get("username"),
       email: formData.get("email"),
       password: formData.get("password"),
       // subscribe: formData.get("subscribe") === "on"
@@ -19,6 +21,21 @@ export default function RegisterPage() {
     // Handle registration logic here (POST request)
     console.log("Register data:", data);
     // TODO: Add API call here
+    const res = await fetch("/api/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (!res.ok) {
+      setError(json.message || "Registration failed");
+      console.error("Registration failed:", json);
+    } else {
+      setError(null);
+      console.log("Registration successful:", json);
+    }
   };
   return (
     <>
@@ -116,34 +133,39 @@ export default function RegisterPage() {
               onSubmit={handleRegister}
               autoComplete="off"
             >
-              {/* First Name */}
+              {error && (
+                <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative">
+                  {error}
+                </div>
+              )}
+              {/* Full Name */}
               <div>
                 <label
-                  htmlFor="firstName"
+                  htmlFor="fullname"
                   className="block text-sm font-medium text-gray-900 mb-2"
                 >
-                  First Name
+                  Full Name
                 </label>
                 <input
                   type="text"
-                  id="firstName"
-                  name="firstName"
+                  id="fullname"
+                  name="fullname"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:border-transparent transition-colors"
                   // required={true}
                 />
               </div>
-              {/* Last Name */}
+              {/* Username */}
               <div>
                 <label
-                  htmlFor="lastName"
+                  htmlFor="username"
                   className="block text-sm font-medium text-gray-900 mb-2"
                 >
-                  Last Name
+                  Username
                 </label>
                 <input
                   type="text"
-                  id="lastName"
-                  name="lastName"
+                  id="username"
+                  name="username"
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:border-transparent transition-colors"
                   // required={true}
                 />
@@ -180,7 +202,7 @@ export default function RegisterPage() {
                   // required={true}
                 />
                 <p className="mt-2 text-xs text-gray-600">
-                  Password must be at least 5 characters
+                  Password must be at least 6 characters
                 </p>
               </div>
               {/* Subscribe Checkbox */}

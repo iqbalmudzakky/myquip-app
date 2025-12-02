@@ -1,0 +1,48 @@
+import * as z from "zod";
+import bcrypt from "bcryptjs";
+import { db } from "../config/mongodb";
+
+interface UserType {
+  fullname: string;
+  username: string;
+  email: string;
+  password: string;
+}
+
+const UserScehma = z.object({
+  fullname: z.string().min(1, { message: "Full name is required" }),
+  username: z.string().min(1, { message: "Username is required" }),
+  email: z.email({ message: "Invalid email address" }),
+  password: z
+    .string()
+    .min(6, { message: "Password must be at least 6 characters" }),
+});
+
+class UserModel {
+  static collection() {
+    return db.collection("users");
+  }
+
+  static async createUser(newUser: UserType) {
+    UserScehma.parse(newUser);
+
+    const existingUser = await this.collection().findOne({
+      $or: [{ email: newUser.email }, { username: newUser.username }],
+    });
+
+    if (existingUser) {
+      throw {
+        message: "Email or Username already in use",
+        status: 409,
+      };
+    }
+
+    const hashedPassword = await bcrypt.hash(newUser.password, 10);
+    newUser.password = hashedPassword;
+
+    await this.collection().insertOne(newUser);
+    return newUser;
+  }
+}
+
+export default UserModel;
