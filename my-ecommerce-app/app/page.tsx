@@ -1,6 +1,4 @@
 import FeaturedProductCard from "@/components/FeaturedProductCard";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
 import Image from "next/image";
 
 import { ProductType } from "@/types";
@@ -8,13 +6,13 @@ import { ProductType } from "@/types";
 export default async function HomePage() {
   // fething data from api route
   const dataFetch = await fetch("http://localhost:3000/api/product");
+
+  // parse the response
   const response = await dataFetch.json();
   const products = response.metadata.data;
 
   return (
     <>
-      {/* NAVBAR */}
-      <Navbar />
       {/* HERO BANNER */}
       <section className="relative bg-linier-to-br from-blue-50 to-teal-50 py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -167,7 +165,7 @@ export default async function HomePage() {
               </p>
             </div>
             <a
-              href="/collections"
+              href="/product"
               className="text-quip-blue font-semibold hover:text-blue-800 transition-colors flex items-center gap-2"
             >
               See All
@@ -194,8 +192,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      {/* FOOTER */}
-      <Footer />
     </>
   );
 }

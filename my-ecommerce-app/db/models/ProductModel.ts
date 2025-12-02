@@ -5,21 +5,25 @@ class ProducModel {
     return db.collection("products");
   }
 
-  static async getAllProducts() {
-    // implentasi pagination
-    const page = 1;
-    const limit = 4;
+  static async getAllProducts(page: number = 1, limit: number = 3) {
     const skip = (page - 1) * limit;
+
     const products = await this.collection()
       .find({})
       .skip(skip)
       .limit(limit)
       .toArray();
+
+    const totalData = await this.collection().countDocuments();
+    const totalPages = Math.ceil(totalData / limit);
+
     const metadata = {
       data: products,
       page,
       dataPerPage: limit,
-      totalData: await this.collection().countDocuments(),
+      totalData,
+      totalPages,
+      hasMore: page < totalPages,
     };
     return { metadata };
   }
