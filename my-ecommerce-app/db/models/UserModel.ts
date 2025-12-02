@@ -50,7 +50,7 @@ class UserModel {
     const user = await this.collection().findOne({ email });
     if (!user) {
       throw {
-        message: "User not found",
+        message: "Email not registered",
         status: 404,
       };
     }
