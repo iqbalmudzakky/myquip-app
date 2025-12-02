@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FormEvent, useState } from "react";
+import Swal from "sweetalert2";
 
 export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
@@ -34,7 +36,16 @@ export default function RegisterPage() {
       console.error("Registration failed:", json);
     } else {
       setError(null);
-      console.log("Registration successful:", json);
+      Swal.fire({
+        icon: "success",
+        title: "Registration Successful",
+        text: "Your account has been created successfully.",
+        confirmButtonColor: "#2563EB",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.href = "/login";
+        }
+      });
     }
   };
   return (
@@ -107,13 +118,14 @@ export default function RegisterPage() {
         </div>
       </header>
       {/* Main Content */}
-      <main className="flex-1 flex bg-white">
+      <main className="flex-1 flex bg-white my-12">
         {/* Left Side - Image */}
-        <div className="hidden lg:flex lg:w-1/2 bg-white items-center justify-center relative">
+        <div className="hidden lg:flex lg:w-1/2 bg-white items-center justify-center">
           <Image
             src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&h=1000&fit=crop"
             alt="Person brushing teeth"
-            fill
+            width={600}
+            height={800}
             className="object-cover"
             priority
           />
@@ -238,12 +250,12 @@ export default function RegisterPage() {
             <div className="mt-8 text-center">
               <p className="text-sm text-gray-600">
                 Already have an account?
-                <a
-                  href="login.html"
+                <Link
+                  href="/login"
                   className="font-semibold text-quip-blue hover:text-blue-700 underline"
                 >
                   Log in
-                </a>
+                </Link>
               </p>
             </div>
           </div>
@@ -321,7 +333,7 @@ export default function RegisterPage() {
             </div>
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
-            <p>© 2024 My Quip. All rights reserved.</p>
+            <p>© 2025 My Quip. All rights reserved.</p>
           </div>
         </div>
       </footer>

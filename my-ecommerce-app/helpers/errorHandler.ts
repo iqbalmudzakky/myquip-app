@@ -5,7 +5,8 @@ export function errorHandler(err: unknown) {
 
   if (err instanceof z.ZodError) {
     error = {
-      message: err.issues.map((e) => e.message).join(", "),
+      message: err.issues[0].message,
+      // message: err.issues.map((e) => e.message).join(", "),
       status: 400,
     };
   }

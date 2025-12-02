@@ -43,6 +43,28 @@ class UserModel {
     await this.collection().insertOne(newUser);
     return newUser;
   }
+
+  static async loginUser(email: string, password: string) {
+    UserScehma.pick({ email: true, password: true }).parse({ email, password });
+
+    const user = await this.collection().findOne({ email });
+    if (!user) {
+      throw {
+        message: "User not found",
+        status: 404,
+      };
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+      throw {
+        message: "Invalid password",
+        status: 401,
+      };
+    }
+
+    return user;
+  }
 }
 
 export default UserModel;
