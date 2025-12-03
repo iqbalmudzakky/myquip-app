@@ -14,7 +14,7 @@ export type ProductType = {
   tags: string[];
   thumbnail: string;
   images: ImageType[];
-  specifications: object;
+  specifications: { name: string; value: string };
   features: string[];
   createdAt: string;
   updatedAt: string;
