@@ -1,13 +1,39 @@
 "use client";
 
-import { ProductType } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
+import Swal from "sweetalert2";
+
+import { ProductType } from "@/types";
 
 export default function ProductListCard({ product }: { product: ProductType }) {
-  const handleAddToWishlist = (productName: string) => {
-    // Implementasi penambahan ke wishlist
-    console.log(`Added ${productName} to wishlist!`);
+  const handleAddToWishlist = async (productId: string) => {
+    const res = await fetch("/api/wishlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ productId }),
+    });
+    const resData = await res.json();
+
+    if (res.ok) {
+      Swal.fire({
+        icon: "success",
+        title: "Added to Wishlist",
+        text: `${resData.message}`,
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    } else {
+      Swal.fire({
+        icon: "error",
+        title: "Failed to Add to Wishlist",
+        text: `${resData.message}`,
+        timer: 1500,
+        showConfirmButton: false,
+      });
+    }
   };
 
   return (
@@ -42,7 +68,7 @@ export default function ProductListCard({ product }: { product: ProductType }) {
             ${product.price.toFixed(2)}
           </p>
           <button
-            onClick={() => handleAddToWishlist(product.name)}
+            onClick={() => handleAddToWishlist(product._id)}
             className="wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors"
           >
             <i className="far fa-heart text-xl text-gray-400" />
