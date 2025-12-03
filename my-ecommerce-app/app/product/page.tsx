@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 
-import ProductListCard from "@/components/ProductListCard";
+import ProductListCard from "@/components/ProductListPage/ProductListCard";
 import { ProductType } from "@/types";
 
 export default function ProductPage() {

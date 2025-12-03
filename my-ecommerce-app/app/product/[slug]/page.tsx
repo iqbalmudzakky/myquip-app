@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 import { ProductType } from "@/types";
-import ButtonAddWishlist from "@/components/ButtonAddWishlist";
-import ButtonAddCart from "@/components/ButtonAddCart";
-import TabNavProdList from "@/components/TabNavProdList";
+import ButtonAddWishlist from "@/components/DetailPage/ButtonAddToWishlist";
+import ButtonAddCart from "@/components/DetailPage/ButtonAddToCart";
+import TabNavProdList from "@/components/DetailPage/TabNavProdList";
 
 export default async function DetailPage({
   params,

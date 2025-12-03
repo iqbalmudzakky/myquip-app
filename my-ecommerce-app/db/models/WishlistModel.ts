@@ -23,7 +23,7 @@ class WishlistModel {
       updatedAt: new Date(),
     };
     await this.collection().insertOne(newWishlistItem);
-    return "Product added to wishlist successfully";
+    return "Product added to wishlist!";
   }
 }
 

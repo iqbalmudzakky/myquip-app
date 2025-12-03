@@ -1,25 +1,15 @@
-"use client";
-
 import Image from "next/image";
-import swal from "sweetalert2";
 
-import StarRating from "./StarRating";
+import StarRating from "../ProductListPage/StarRating";
 import { ProductType } from "@/types";
+import ButtonAddToWishlist from "./ButtonAddToWishlist";
+import ButtonAddToCart from "./ButtonAddToCart";
 
 export default function FeaturedProductCard({
   product,
 }: {
   product: ProductType;
 }) {
-  const handleAddToWishlist = (productName: string) => {
-    // Implementasi penambahan ke wishlist
-    console.log(`Added ${productName} to wishlist!`);
-  };
-
-  const handleQuickAdd = () => {
-    swal.fire("Info", "This feature is under development.", "info");
-  };
-
   return (
     <div className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300">
       <div className="relative aspect-square overflow-hidden bg-gray-100">
@@ -46,24 +36,7 @@ export default function FeaturedProductCard({
           </span>
         </div> */}
         {/* Wishlist Button */}
-        <button
-          onClick={() => handleAddToWishlist(product.name)}
-          className="absolute top-3 right-3 bg-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-gray-100"
-        >
-          <svg
-            className="w-5 h-5 text-gray-700"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-            />
-          </svg>
-        </button>
+        <ButtonAddToWishlist productId={product._id} />
       </div>
       <div className="p-5 h-58 flex flex-col justify-between">
         <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
@@ -96,12 +69,7 @@ export default function FeaturedProductCard({
           </span>
         </div>
         {/* Quick Add Button */}
-        <button
-          onClick={() => handleQuickAdd()}
-          className="w-full bg-quip-blue text-white font-semibold py-3 rounded-lg hover:bg-blue-800 transition-all transform hover:scale-105"
-        >
-          Quick Add
-        </button>
+        <ButtonAddToCart />
       </div>
     </div>
   );

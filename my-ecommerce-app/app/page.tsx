@@ -1,4 +1,4 @@
-import FeaturedProductCard from "@/components/FeaturedProductCard";
+import FeaturedProductCard from "@/components/HomePage/FeaturedProductCard";
 import Image from "next/image";
 
 import { ProductType } from "@/types";
