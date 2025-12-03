@@ -27,6 +27,11 @@ class ProducModel {
     };
     return { metadata };
   }
+
+  static async getProductBySlug(slug: string) {
+    const product = await this.collection().findOne({ slug });
+    return product;
+  }
 }
 
 export default ProducModel;

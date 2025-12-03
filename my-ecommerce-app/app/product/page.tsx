@@ -20,7 +20,9 @@ export default function ProductPage() {
   const fetchProducts = async (pageNum: number) => {
     try {
       setIsLoading(true);
+
       const response = await fetch(`/api/product?page=${pageNum}&limit=3`);
+
       const data = await response.json();
 
       if (pageNum === 1) {
@@ -242,6 +244,7 @@ export default function ProductPage() {
                 </select>
               </div>
             </div>
+
             {/* Products Grid */}
             <InfiniteScroll
               dataLength={products.length}
@@ -250,7 +253,7 @@ export default function ProductPage() {
               loader={
                 <div className="col-span-full text-center py-8">
                   <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-gray-300 border-t-quip-blue" />
-                  <p className="text-gray-600 mt-2">Loading more products...</p>
+                  <p className="text-gray-600 mt-2">Loading ...</p>
                 </div>
               }
               endMessage={
@@ -270,6 +273,7 @@ export default function ProductPage() {
                 ))}
               </div>
             </InfiniteScroll>
+
             {/* No Results */}
             {products.length === 0 && !isLoading && (
               <div id="noResults" className="text-center py-12">

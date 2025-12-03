@@ -4,14 +4,18 @@ import Image from "next/image";
 import { ProductType } from "@/types";
 
 export default async function HomePage() {
+  let error = false;
   // fething data from api route
   const dataFetch = await fetch("http://localhost:3000/api/product");
+  if (!dataFetch.ok) {
+    error = true;
+  }
 
   // parse the response
   const response = await dataFetch.json();
 
   // destructure products from response
-  const products = response.metadata.data;
+  const products = response?.metadata?.data;
 
   return (
     <>
@@ -187,11 +191,17 @@ export default async function HomePage() {
             </a>
           </div>
           {/* Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {products.map((product: ProductType) => (
-              <FeaturedProductCard key={product._id} product={product} />
-            ))}
-          </div>
+          {error ? (
+            <p className="text-red-500">
+              Server error: Failed to load products.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {products.map((product: ProductType) => (
+                <FeaturedProductCard key={product._id} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </>
