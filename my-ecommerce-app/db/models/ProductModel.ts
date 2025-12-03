@@ -5,7 +5,7 @@ class ProducModel {
     return db.collection("products");
   }
 
-  static async getAllProducts(page: number = 1, limit: number = 3) {
+  static async getAllProducts(page: number = 1, limit: number = 4) {
     const skip = (page - 1) * limit;
 
     const products = await this.collection()

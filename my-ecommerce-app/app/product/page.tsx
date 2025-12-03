@@ -1,9 +1,10 @@
 "use client";
 
-import ProductListCard from "@/components/ProductListCard";
-import { ProductType } from "@/types";
 import { useEffect, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
+
+import ProductListCard from "@/components/ProductListCard";
+import { ProductType } from "@/types";
 
 export default function ProductPage() {
   const [products, setProducts] = useState<ProductType[]>([]);

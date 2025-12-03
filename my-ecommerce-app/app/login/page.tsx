@@ -1,13 +1,17 @@
 "use client";
 
+import { useRouter } from "next/dist/client/components/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import Swal from "sweetalert2";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+    setLoading(true);
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
@@ -26,9 +30,11 @@ export default function LoginPage() {
     const json = await res.json();
 
     if (!res.ok) {
+      setLoading(false);
       setError(json.message || "Login failed");
       console.error("Login failed:", json);
     } else {
+      setLoading(false);
       setError(null);
       Swal.fire({
         icon: "success",
@@ -37,7 +43,7 @@ export default function LoginPage() {
         confirmButtonColor: "#2563EB",
       }).then((result) => {
         if (result.isConfirmed) {
-          window.location.href = "/";
+          router.push("/");
         }
       });
     }
@@ -117,12 +123,22 @@ export default function LoginPage() {
               </div>
               {/* Log In Button */}
               <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full bg-quip-blue hover:bg-blue-700 text-white font-medium text-base py-3.5 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:ring-offset-2"
-                >
-                  Log In
-                </button>
+                {loading ? (
+                  <button
+                    type="button"
+                    className="w-full bg-gray-400 text-white font-medium text-base py-3.5 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:ring-offset-2 cursor-not-allowed"
+                    disabled
+                  >
+                    Loading...
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    className="w-full bg-quip-blue hover:bg-blue-700 text-white font-medium text-base py-3.5 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:ring-offset-2"
+                  >
+                    Log In
+                  </button>
+                )}
               </div>
             </form>
             {/* Create Account Link */}

@@ -9,6 +9,8 @@ export default async function HomePage() {
 
   // parse the response
   const response = await dataFetch.json();
+
+  // destructure products from response
   const products = response.metadata.data;
 
   return (

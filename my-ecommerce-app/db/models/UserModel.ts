@@ -44,25 +44,30 @@ class UserModel {
     return newUser;
   }
 
-  static async loginUser(email: string, password: string) {
-    UserScehma.pick({ email: true, password: true }).parse({ email, password });
+  // static async loginUser(email: string, password: string) {
+  //   UserScehma.pick({ email: true, password: true }).parse({ email, password });
 
+  //   const user = await this.collection().findOne({ email });
+  //   if (!user) {
+  //     throw {
+  //       message: "Email not registered",
+  //       status: 404,
+  //     };
+  //   }
+
+  //   const isPasswordValid = await bcrypt.compare(password, user.password);
+  //   if (!isPasswordValid) {
+  //     throw {
+  //       message: "Invalid password",
+  //       status: 401,
+  //     };
+  //   }
+
+  //   return user;
+  // }
+
+  static async getUserByEmail(email: string) {
     const user = await this.collection().findOne({ email });
-    if (!user) {
-      throw {
-        message: "Email not registered",
-        status: 404,
-      };
-    }
-
-    const isPasswordValid = await bcrypt.compare(password, user.password);
-    if (!isPasswordValid) {
-      throw {
-        message: "Invalid password",
-        status: 401,
-      };
-    }
-
     return user;
   }
 }

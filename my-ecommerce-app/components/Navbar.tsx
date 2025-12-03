@@ -57,8 +57,8 @@ export default function Navbar() {
               </svg>
             </button>
             {/* Account Icon */}
-            <a
-              href="/static/login.html"
+            <Link
+              href="/login"
               className="text-gray-700 hover:text-quip-blue transition-colors"
             >
               <svg
@@ -74,9 +74,9 @@ export default function Navbar() {
                   d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                 />
               </svg>
-            </a>
+            </Link>
             {/* Wishlist Icon */}
-            <a
+            <Link
               href="/static/cart.html?tab=wishlist"
               className="text-gray-700 hover:text-quip-blue transition-colors relative"
             >
@@ -96,9 +96,9 @@ export default function Navbar() {
               <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
                 0
               </span>
-            </a>
+            </Link>
             {/* Cart Icon */}
-            <a
+            <Link
               href="/static/cart.html"
               className="text-gray-700 hover:text-quip-blue transition-colors relative"
             >
@@ -118,7 +118,7 @@ export default function Navbar() {
               <span className="absolute -top-2 -right-2 bg-quip-blue text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
                 0
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
