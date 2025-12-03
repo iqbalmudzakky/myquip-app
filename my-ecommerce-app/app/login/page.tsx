@@ -1,12 +1,10 @@
 "use client";
 
-import { useRouter } from "next/dist/client/components/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import Swal from "sweetalert2";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,7 +41,7 @@ export default function LoginPage() {
         confirmButtonColor: "#2563EB",
       }).then((result) => {
         if (result.isConfirmed) {
-          router.push("/");
+          window.location.href = "/";
         }
       });
     }

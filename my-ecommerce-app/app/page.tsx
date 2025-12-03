@@ -2,6 +2,7 @@ import FeaturedProductCard from "@/components/FeaturedProductCard";
 import Image from "next/image";
 
 import { ProductType } from "@/types";
+import Link from "next/link";
 
 export default async function HomePage() {
   let error = false;
@@ -170,7 +171,7 @@ export default async function HomePage() {
                 Discover our most popular electric toothbrushes
               </p>
             </div>
-            <a
+            <Link
               href="/product"
               className="text-quip-blue font-semibold hover:text-blue-800 transition-colors flex items-center gap-2"
             >
@@ -188,7 +189,7 @@ export default async function HomePage() {
                   d="M9 5l7 7-7 7"
                 />
               </svg>
-            </a>
+            </Link>
           </div>
           {/* Product Grid */}
           {error ? (

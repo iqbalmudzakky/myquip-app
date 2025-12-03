@@ -28,13 +28,13 @@ export async function POST(request: Request) {
     }
 
     const token = sign(
-      { id: user._id },
+      { id: user._id, username: user.username },
       process.env.JWT_SECRET || "default_secret",
       { expiresIn: "1h" }
     );
 
     const cookieStore = await cookies();
-    cookieStore.set("Authorization", token);
+    cookieStore.set("Authorization", `Bearer ${token}`);
 
     return Response.json(
       { message: "User logged in successfully" },

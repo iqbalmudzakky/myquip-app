@@ -13,7 +13,7 @@ export default function TabNavProdList({ product }: { product: ProductType }) {
   const specifications = product.specifications;
   const specKeys = Object.keys(specifications);
   const specValues = Object.values(specifications);
-  const totalSpecs = specKeys.length;
+
   return (
     <div className="mt-16">
       {/* Tab Navigation */}
