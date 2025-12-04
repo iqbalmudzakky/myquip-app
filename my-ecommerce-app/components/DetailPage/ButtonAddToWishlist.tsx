@@ -39,7 +39,7 @@ export default function ButtonAddWishlist({
       // className="w-full border-2 border-gray-300 text-gray-900 py-4 rounded-lg font-semibold hover:border-quip-blue hover:text-quip-blue transition-colors mb-8"
       className={
         isWishlisted
-          ? "w-full border-2 border-gray-300 text-gray-500 py-4 rounded-lg font-semibold mb-8 "
+          ? "w-full border-2 border-gray-300 text-gray-500 py-4 rounded-lg font-semibold mb-8"
           : "w-full border-2 border-gray-300 text-gray-900 py-4 rounded-lg font-semibold hover:border-quip-blue hover:text-quip-blue transition-colors mb-8"
       }
       // disabled={isWishlisted}
