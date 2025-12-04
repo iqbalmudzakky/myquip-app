@@ -1,9 +1,10 @@
 import bcrypt from "bcryptjs";
-import { sign } from "jsonwebtoken";
+// import { sign } from "jsonwebtoken";
 import { cookies } from "next/headers";
 
 import UserModel from "@/db/models/UserModel";
 import { errorHandler } from "@/helpers/errorHandler";
+import { generateToken } from "@/helpers/jwt";
 
 export async function POST(request: Request) {
   try {
@@ -27,11 +28,13 @@ export async function POST(request: Request) {
       );
     }
 
-    const token = sign(
-      { id: user._id, username: user.username },
-      process.env.JWT_SECRET || "default_secret",
-      { expiresIn: "1h" }
-    );
+    const token = generateToken({ id: user._id, username: user.username });
+
+    // const token = sign(
+    //   { id: user._id, username: user.username },
+    //   process.env.JWT_SECRET || "default_secret",
+    //   { expiresIn: "1h" }
+    // );
 
     const cookieStore = await cookies();
     cookieStore.set("Authorization", `Bearer ${token}`);

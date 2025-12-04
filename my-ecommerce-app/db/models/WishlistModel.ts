@@ -25,6 +25,13 @@ class WishlistModel {
     await this.collection().insertOne(newWishlistItem);
     return "Product added to wishlist!";
   }
+
+  static async getWishlistByUserId(userId: string) {
+    const wishlistItems = await this.collection()
+      .find({ userId: new ObjectId(userId) })
+      .toArray();
+    return wishlistItems;
+  }
 }
 
 export default WishlistModel;

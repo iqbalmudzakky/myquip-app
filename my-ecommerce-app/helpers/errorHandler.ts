@@ -1,7 +1,16 @@
+import { MongoServerSelectionError } from "mongodb";
 import * as z from "zod";
 
 export function errorHandler(err: unknown) {
+  console.log("🚀 ~ errorHandler ~ err:", err);
   let error = err as { message: string; status: number };
+
+  if (err instanceof MongoServerSelectionError) {
+    error = {
+      message: "Internal Server Error: Database connection failed",
+      status: 500,
+    };
+  }
 
   if (err instanceof z.ZodError) {
     error = {

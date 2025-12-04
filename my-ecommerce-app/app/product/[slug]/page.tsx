@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cookies } from "next/headers";
 
 import { ProductType } from "@/types";
 import ButtonAddWishlist from "@/components/DetailPage/ButtonAddToWishlist";
@@ -12,7 +13,10 @@ export default async function DetailPage({
 }) {
   const { slug } = await params;
 
-  const res = await fetch(`http://localhost:3000/api/product/${slug}`);
+  const cookieStore = await cookies();
+  const res = await fetch(`http://localhost:3000/api/product/${slug}`, {
+    headers: { Cookie: cookieStore.toString() },
+  });
   if (!res.ok) {
     return <div>Product not found</div>;
   }
@@ -54,11 +58,21 @@ export default async function DetailPage({
               />
               <button
                 id="wishlistProductBtn"
-                className="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+                // className="absolute top-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+                className={
+                  product.isWishlisted
+                    ? "absolute top-4 right-4 rounded-full shadow-lg  hover:bg-red-200 transition-colors"
+                    : "absolute top-4 right-4 rounded-full shadow-lg hover:bg-gray-100 transition-colors"
+                }
               >
                 <i
                   id="wishlistIcon"
-                  className="far fa-heart text-2xl text-gray-600"
+                  // className="far fa-heart text-2xl text-gray-600"
+                  className={
+                    product.isWishlisted
+                      ? "fas fa-heart text-2xl text-red-500"
+                      : "far fa-heart text-2xl text-gray-600"
+                  }
                 />
               </button>
             </div>
@@ -149,7 +163,10 @@ export default async function DetailPage({
             {/* Add to Cart Button */}
             <ButtonAddCart />
             {/* Add to Wishlist Button */}
-            <ButtonAddWishlist />
+            <ButtonAddWishlist
+              productId={product._id}
+              isWishlisted={product.isWishlisted}
+            />
             {/* Features List */}
             <div className="border-t border-gray-200 pt-6">
               <h3 className="font-semibold text-gray-900 mb-4">Key Features</h3>

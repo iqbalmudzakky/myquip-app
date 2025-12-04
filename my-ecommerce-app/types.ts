@@ -18,4 +18,5 @@ export type ProductType = {
   features: string[];
   createdAt: string;
   updatedAt: string;
+  isWishlisted: boolean;
 };

@@ -1,13 +1,18 @@
-import FeaturedProductCard from "@/components/HomePage/FeaturedProductCard";
 import Image from "next/image";
+import { cookies } from "next/headers";
+import Link from "next/link";
 
 import { ProductType } from "@/types";
-import Link from "next/link";
+import FeaturedProductCard from "@/components/HomePage/FeaturedProductCard";
 
 export default async function HomePage() {
   let error = false;
+
   // fething data from api route
-  const dataFetch = await fetch("http://localhost:3000/api/product");
+  const cookieStore = await cookies();
+  const dataFetch = await fetch("http://localhost:3000/api/product", {
+    headers: { Cookie: cookieStore.toString() },
+  });
   if (!dataFetch.ok) {
     error = true;
   }
@@ -16,7 +21,8 @@ export default async function HomePage() {
   const response = await dataFetch.json();
 
   // destructure products from response
-  const products = response?.metadata?.data;
+  const products = response.metadata.data;
+  console.log("🚀 ~ HomePage ~ products:", products);
 
   return (
     <>
@@ -194,7 +200,9 @@ export default async function HomePage() {
           {/* Product Grid */}
           {error ? (
             <p className="text-red-500">
-              Server error: Failed to load products.
+              {dataFetch.status
+                ? `Error ${dataFetch.status}: ${dataFetch.statusText}`
+                : "An unexpected error occurred."}
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

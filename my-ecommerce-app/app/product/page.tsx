@@ -275,7 +275,7 @@ export default function ProductPage() {
             </InfiniteScroll>
 
             {/* No Results */}
-            {products.length === 0 && !isLoading && (
+            {/* {products.length === 0 && !isLoading && (
               <div id="noResults" className="text-center py-12">
                 <i className="fas fa-search text-6xl text-gray-300 mb-4" />
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -285,7 +285,7 @@ export default function ProductPage() {
                   Try adjusting your filters or search terms
                 </p>
               </div>
-            )}
+            )} */}
           </main>
         </div>
       </div>

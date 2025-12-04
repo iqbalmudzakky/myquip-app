@@ -36,7 +36,10 @@ export default function FeaturedProductCard({
           </span>
         </div> */}
         {/* Wishlist Button */}
-        <ButtonAddToWishlist productId={product._id} />
+        <ButtonAddToWishlist
+          productId={product._id}
+          isWishlisted={product.isWishlisted}
+        />
       </div>
       <div className="p-5 h-58 flex flex-col justify-between">
         <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">

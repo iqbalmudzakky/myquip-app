@@ -22,16 +22,16 @@ export default function ProductListCard({ product }: { product: ProductType }) {
         icon: "success",
         title: "Added to Wishlist",
         text: `${resData.message}`,
-        timer: 1500,
-        showConfirmButton: false,
+        showConfirmButton: true,
+      }).then(() => {
+        window.location.reload();
       });
     } else {
       Swal.fire({
         icon: "error",
         title: "Failed to Add to Wishlist",
         text: `${resData.message}`,
-        timer: 1500,
-        showConfirmButton: false,
+        showConfirmButton: true,
       });
     }
   };
@@ -69,9 +69,20 @@ export default function ProductListCard({ product }: { product: ProductType }) {
           </p>
           <button
             onClick={() => handleAddToWishlist(product._id)}
-            className="wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors"
+            // className="wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors"
+            className={
+              product.isWishlisted
+                ? "wishlist-btn p-2 rounded-full hover:bg-red-200 transition-colors"
+                : "wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors"
+            }
           >
-            <i className="far fa-heart text-xl text-gray-400" />
+            <i
+              className={
+                product.isWishlisted
+                  ? "fas fa-heart text-red-500"
+                  : "far fa-heart text-gray-400"
+              }
+            />
           </button>
         </div>
         <Link
