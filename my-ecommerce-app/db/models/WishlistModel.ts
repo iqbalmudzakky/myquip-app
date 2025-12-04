@@ -27,9 +27,41 @@ class WishlistModel {
   }
 
   static async getWishlistByUserId(userId: string) {
-    const wishlistItems = await this.collection()
-      .find({ userId: new ObjectId(userId) })
-      .toArray();
+    const agg = [
+      {
+        $match: {
+          userId: new ObjectId(userId),
+        },
+      },
+      {
+        $lookup: {
+          from: "products",
+          localField: "productId",
+          foreignField: "_id",
+          as: "ProductDetails",
+        },
+      },
+      {
+        $unwind: {
+          path: "$ProductDetails",
+        },
+      },
+      {
+        $project: {
+          "JoinProduct._id": false,
+          createdAt: false,
+          updatedAt: false,
+          "JoinProduct.description": false,
+          "JoinProduct.tags": false,
+          "JoinProduct.createdAt": false,
+          "JoinProduct.updatedAt": false,
+          "JoinProduct.images": false,
+          "JoinProduct.specifications": false,
+          "JoinProduct.features": false,
+        },
+      },
+    ];
+    const wishlistItems = await this.collection().aggregate(agg).toArray();
     return wishlistItems;
   }
 }

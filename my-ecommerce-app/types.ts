@@ -20,3 +20,10 @@ export type ProductType = {
   updatedAt: string;
   isWishlisted: boolean;
 };
+
+export type WishlistType = {
+  _id: string;
+  userId: string;
+  productId: string;
+  ProductDetails: ProductType;
+};

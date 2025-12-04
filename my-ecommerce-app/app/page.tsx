@@ -22,7 +22,6 @@ export default async function HomePage() {
 
   // destructure products from response
   const products = response.metadata.data;
-  console.log("🚀 ~ HomePage ~ products:", products);
 
   return (
     <>

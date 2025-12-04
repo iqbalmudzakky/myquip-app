@@ -14,3 +14,17 @@ export async function POST(request: Request) {
     return errorHandler(err);
   }
 }
+
+export async function GET(request: Request) {
+  try {
+    const userId = request.headers.get("x-user-id") as string;
+
+    const wishlistItems = await WishlistModel.getWishlistByUserId(userId);
+
+    return Response.json(wishlistItems);
+  } catch (err) {
+    return errorHandler(err);
+  }
+}
+
+// export async function DELETE(request: Request) {}
