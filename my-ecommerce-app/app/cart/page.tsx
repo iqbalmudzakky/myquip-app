@@ -1,5 +1,6 @@
 "use client";
 
+import { checkCookies } from "@/actions";
 import { WishlistType } from "@/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,10 +11,12 @@ export default function CartPage() {
   const [showCart, setShowCart] = useState(false);
   const [showWishlist, setShowWishlist] = useState(true);
   const [products, setProducts] = useState<WishlistType[]>([]);
+  const [loading, setLoading] = useState(true);
 
   const fetchWishlist = async () => {
     const res = await fetch("/api/wishlist");
     if (!res.ok) {
+      setLoading(false);
       const err = await res.json();
       Swal.fire({
         icon: "error",
@@ -24,14 +27,32 @@ export default function CartPage() {
     } else {
       const data = await res.json();
       setProducts(data);
+      setLoading(false);
     }
   };
 
   useEffect(() => {
-    const loadWishlist = async () => {
-      await fetchWishlist();
+    // const loadWishlist = async () => {
+    //   await fetchWishlist();
+    // };
+
+    const checkAuth = async () => {
+      const res = await checkCookies();
+      if (!res) {
+        Swal.fire({
+          icon: "warning",
+          title: "Not Authenticated",
+          text: "Please log in to view your wishlist.",
+          confirmButtonColor: "#2563EB",
+        }).then(() => {
+          window.location.href = "/login";
+        });
+      } else {
+        await fetchWishlist();
+      }
     };
-    loadWishlist();
+
+    checkAuth();
   }, []);
 
   const handleDeleteWishlistItem = async (wishlistId: string) => {
@@ -67,6 +88,15 @@ export default function CartPage() {
           });
         }
       }
+    });
+  };
+
+  const handleAddToCart = () => {
+    Swal.fire({
+      icon: "info",
+      title: "Under Development",
+      text: "Add to Cart functionality is under development.",
+      confirmButtonColor: "#2563EB",
     });
   };
 
@@ -141,6 +171,10 @@ export default function CartPage() {
                   </a>
                 </div>
               </div>
+            ) : loading ? (
+              <div className="flex justify-center items-center py-20">
+                <div className="loader ease-linear rounded-full border-8 border-t-8 border-quip-blue h-16 w-16"></div>
+              </div>
             ) : (
               // Wishlist Content
               <div id="wishlistContent">
@@ -194,8 +228,7 @@ export default function CartPage() {
                               <button
                                 className="flex-1 sm:flex-initial bg-quip-blue text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
                                 onClick={() => {
-                                  // Handle add to cart
-                                  console.log("Add to cart:", item._id);
+                                  handleAddToCart();
                                 }}
                               >
                                 <i className="fas fa-shopping-cart mr-2" />

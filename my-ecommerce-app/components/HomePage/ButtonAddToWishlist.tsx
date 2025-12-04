@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Swal from "sweetalert2";
 
 export default function ButtonAddWishlist({
@@ -9,6 +10,8 @@ export default function ButtonAddWishlist({
   productId: string;
   isWishlisted: boolean;
 }) {
+  const [isWishlistedState, setIsWishlistedState] = useState(isWishlisted);
+
   const handleAddToWishlist = async (productId: string) => {
     const res = await fetch("/api/wishlist", {
       method: "POST",
@@ -20,7 +23,8 @@ export default function ButtonAddWishlist({
     if (res.ok) {
       const resData = await res.json();
       Swal.fire("Success", resData.message, "success").then(() => {
-        window.location.reload();
+        // window.location.reload();
+        setIsWishlistedState(!isWishlistedState);
       });
     } else {
       const errorData = await res.json();
@@ -36,14 +40,14 @@ export default function ButtonAddWishlist({
     <button
       onClick={() => handleAddToWishlist(productId)}
       className={
-        isWishlisted
+        isWishlistedState
           ? "absolute top-3 right-3 bg-red-500 rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-red-600"
           : "absolute top-3 right-3 bg-white rounded-full p-2 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg hover:bg-gray-100"
       }
     >
       <svg
         className={
-          isWishlisted ? "w-5 h-5 text-white" : "w-5 h-5 text-gray-700"
+          isWishlistedState ? "w-5 h-5 text-white" : "w-5 h-5 text-gray-700"
         }
         fill="none"
         stroke="currentColor"

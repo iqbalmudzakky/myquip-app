@@ -5,11 +5,10 @@ import Link from "next/link";
 import Swal from "sweetalert2";
 
 import { ProductType } from "@/types";
+import { useState } from "react";
 
 export default function ProductListCard({ product }: { product: ProductType }) {
-  // const refetch = async () => {
-  //   await fetch("/api/product", { method: "GET" });
-  // };
+  const [isWishlisted, setIsWishlisted] = useState(product.isWishlisted);
 
   const handleAddToWishlist = async (productId: string) => {
     const res = await fetch("/api/wishlist", {
@@ -28,8 +27,7 @@ export default function ProductListCard({ product }: { product: ProductType }) {
         text: `${resData.message}`,
         showConfirmButton: true,
       }).then(() => {
-        window.location.reload();
-        // refetch();
+        setIsWishlisted(!isWishlisted);
       });
     } else {
       Swal.fire({
@@ -76,14 +74,14 @@ export default function ProductListCard({ product }: { product: ProductType }) {
             onClick={() => handleAddToWishlist(product._id)}
             // className="wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors"
             className={
-              product.isWishlisted
+              isWishlisted
                 ? "wishlist-btn p-2 rounded-full hover:bg-red-200 transition-colors"
                 : "wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors"
             }
           >
             <i
               className={
-                product.isWishlisted
+                isWishlisted
                   ? "fas fa-heart text-red-500"
                   : "far fa-heart text-gray-400"
               }

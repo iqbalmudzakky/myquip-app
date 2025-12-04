@@ -6,6 +6,28 @@ import ButtonAddWishlist from "@/components/DetailPage/ButtonAddToWishlist";
 import ButtonAddCart from "@/components/DetailPage/ButtonAddToCart";
 import TabNavProdList from "@/components/DetailPage/TabNavProdList";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  // fetch post information
+  const cookieStore = await cookies();
+  const product: ProductType = await fetch(
+    `http://localhost:3000/api/product/${slug}`,
+    {
+      headers: { Cookie: cookieStore.toString() },
+    }
+  ).then((res) => res.json());
+
+  return {
+    title: product.name,
+    description: product.description,
+  };
+}
+
 export default async function DetailPage({
   params,
 }: {

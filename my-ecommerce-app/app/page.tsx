@@ -21,7 +21,7 @@ export default async function HomePage() {
   const response = await dataFetch.json();
 
   // destructure products from response
-  const products = response.metadata.data;
+  const products = response?.metadata?.data;
 
   return (
     <>
@@ -30,7 +30,7 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
-            <div className="space-y-6">
+            <div className="space-y-6 relative z-10">
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                 Better oral care,
                 <br />
@@ -47,16 +47,16 @@ export default async function HomePage() {
                 >
                   Shop Now
                 </Link>
-                <a
-                  href="#featured"
+                <Link
+                  href="/learn"
                   className="inline-block bg-white text-quip-blue font-semibold px-8 py-4 rounded-lg border-2 border-quip-blue hover:bg-quip-blue hover:text-white transition-all text-center"
                 >
                   Learn More
-                </a>
+                </Link>
               </div>
             </div>
             {/* Right Image */}
-            <div className="relative">
+            <div className="relative z-10">
               <Image
                 src="https://www.getquip.com/cdn/shop/files/2501_MKT_Ultra_PDP_ProductImg_Hero_Dusk_1.jpg?width=600"
                 alt="My Quip Electric Toothbrush"

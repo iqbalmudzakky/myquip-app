@@ -1,7 +1,8 @@
 "use client";
 
+import { checkCookies } from "@/actions";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 
 export default function LoginPage() {
@@ -46,6 +47,17 @@ export default function LoginPage() {
       });
     }
   };
+
+  // check authenticated user
+  useEffect(() => {
+    const checkAuth = async () => {
+      const res = await checkCookies();
+      if (res) {
+        window.location.href = "/";
+      }
+    };
+    checkAuth();
+  }, []);
 
   return (
     <>

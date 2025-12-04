@@ -11,20 +11,29 @@ export default function ProductPage() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  // bantu saya aplikasikan fungsi search
   const [searchQuery, setSearchQuery] = useState("");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
+  const [priceRanges, setPriceRanges] = useState<string[]>([]);
 
   // Fetch initial data
   useEffect(() => {
-    fetchProducts(1, searchQuery);
-  }, [searchQuery]);
+    setPage(1);
+    setProducts([]);
+    fetchProducts(1, searchQuery, sortOrder, priceRanges);
+  }, [searchQuery, sortOrder, priceRanges]);
 
-  const fetchProducts = async (pageNum: number, searchQuery: string) => {
+  const fetchProducts = async (
+    pageNum: number,
+    searchQuery: string,
+    sortOrder: "asc" | "desc",
+    priceRanges: string[]
+  ) => {
     try {
       setIsLoading(true);
 
+      const priceParam = priceRanges.join(",");
       const response = await fetch(
-        `/api/product?page=${pageNum}&limit=3&q=${searchQuery}`
+        `/api/product?page=${pageNum}&limit=3&q=${searchQuery}&sort=${sortOrder}&priceRanges=${priceParam}`
       );
       const data = await response.json();
 
@@ -45,7 +54,15 @@ export default function ProductPage() {
 
   const fetchMoreData = () => {
     if (!isLoading) {
-      fetchProducts(page + 1, searchQuery);
+      fetchProducts(page + 1, searchQuery, sortOrder, priceRanges);
+    }
+  };
+
+  const handlePriceRangeChange = (range: string, checked: boolean) => {
+    if (checked) {
+      setPriceRanges([...priceRanges, range]);
+    } else {
+      setPriceRanges(priceRanges.filter((r) => r !== range));
     }
   };
 
@@ -97,8 +114,10 @@ export default function ProductPage() {
                     <input
                       type="checkbox"
                       className="price-filter rounded text-quip-blue focus:ring-quip-blue"
-                      data-min={0}
-                      data-max={50}
+                      checked={priceRanges.includes("0-50")}
+                      onChange={(e) =>
+                        handlePriceRangeChange("0-50", e.target.checked)
+                      }
                     />
                     <span className="ml-2 text-sm text-gray-700">
                       Under $50
@@ -108,8 +127,10 @@ export default function ProductPage() {
                     <input
                       type="checkbox"
                       className="price-filter rounded text-quip-blue focus:ring-quip-blue"
-                      data-min={50}
-                      data-max={100}
+                      checked={priceRanges.includes("50-100")}
+                      onChange={(e) =>
+                        handlePriceRangeChange("50-100", e.target.checked)
+                      }
                     />
                     <span className="ml-2 text-sm text-gray-700">
                       $50 - $100
@@ -119,8 +140,10 @@ export default function ProductPage() {
                     <input
                       type="checkbox"
                       className="price-filter rounded text-quip-blue focus:ring-quip-blue"
-                      data-min={100}
-                      data-max={999}
+                      checked={priceRanges.includes("100-999")}
+                      onChange={(e) =>
+                        handlePriceRangeChange("100-999", e.target.checked)
+                      }
                     />
                     <span className="ml-2 text-sm text-gray-700">
                       Over $100
@@ -129,7 +152,7 @@ export default function ProductPage() {
                 </div>
               </div>
               {/* Color Filter */}
-              <div className="mb-6">
+              {/* <div className="mb-6">
                 <h3 className="text-sm font-medium text-gray-900 mb-3">
                   Color
                 </h3>
@@ -175,9 +198,9 @@ export default function ProductPage() {
                     <span className="ml-2 text-sm text-gray-700">Pink</span>
                   </label>
                 </div>
-              </div>
+              </div> */}
               {/* Features */}
-              <div className="mb-6">
+              {/* <div className="mb-6">
                 <h3 className="text-sm font-medium text-gray-900 mb-3">
                   Features
                 </h3>
@@ -213,7 +236,7 @@ export default function ProductPage() {
                     </span>
                   </label>
                 </div>
-              </div>
+              </div> */}
               {/* Reset Button */}
               <button
                 id="resetFilters"
@@ -240,10 +263,19 @@ export default function ProductPage() {
                 <select
                   id="sortSelect"
                   className="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-quip-blue focus:border-transparent"
+                  value={sortOrder === "asc" ? "name-asc" : "name-desc"}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    if (value === "name-asc") {
+                      setSortOrder("asc");
+                    } else if (value === "name-desc") {
+                      setSortOrder("desc");
+                    }
+                  }}
                 >
-                  <option value="featured">Featured</option>
-                  <option value="price-low">Price: Low to High</option>
-                  <option value="price-high">Price: High to Low</option>
+                  {/* <option value="featured">Featured</option> */}
+                  {/* <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option> */}
                   <option value="name-asc">Name: A to Z</option>
                   <option value="name-desc">Name: Z to A</option>
                 </select>
@@ -273,8 +305,8 @@ export default function ProductPage() {
                 id="productsGrid"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
               >
-                {products.map((product: ProductType) => (
-                  <ProductListCard key={product._id} product={product} />
+                {products.map((product: ProductType, index: number) => (
+                  <ProductListCard key={index} product={product} />
                 ))}
               </div>
             </InfiniteScroll>

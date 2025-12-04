@@ -2,10 +2,21 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import ButtonLogout from "./ButtonLogout";
 import ButtonToCart from "./NavbarComponent/ButtonToCart";
+import { WishlistType } from "@/types";
 
 export default async function Navbar() {
   const cookieStore = await cookies();
   const isSignedIn = cookieStore.get("Authorization")?.value ? true : false;
+
+  // fetch user wishlist data if signed in
+  let products: WishlistType[] = [];
+  if (isSignedIn) {
+    const res = await fetch("http://localhost:3000/api/wishlist", {
+      headers: { Cookie: cookieStore.toString() },
+    });
+    const data = await res.json();
+    products = data || [];
+  }
 
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-gray-200">
@@ -108,7 +119,7 @@ export default async function Navbar() {
               </span>
             </Link> */}
             {/* Cart Icon */}
-            <ButtonToCart isSignedIn={isSignedIn} />
+            <ButtonToCart isSignedIn={isSignedIn} products={products} />
           </div>
         </div>
       </div>
