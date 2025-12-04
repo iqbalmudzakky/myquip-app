@@ -41,12 +41,12 @@ export default async function HomePage() {
                 Start your journey to healthier teeth today.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a
-                  href="/static/collections.html"
+                <Link
+                  href="/product"
                   className="inline-block bg-quip-blue text-white font-semibold px-8 py-4 rounded-lg hover:bg-blue-800 transition-all transform hover:scale-105 text-center"
                 >
                   Shop Now
-                </a>
+                </Link>
                 <a
                   href="#featured"
                   className="inline-block bg-white text-quip-blue font-semibold px-8 py-4 rounded-lg border-2 border-quip-blue hover:bg-quip-blue hover:text-white transition-all text-center"

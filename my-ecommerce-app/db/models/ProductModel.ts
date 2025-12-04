@@ -5,16 +5,22 @@ class ProducModel {
     return db.collection("products");
   }
 
-  static async getAllProducts(page: number = 1, limit: number = 4) {
+  static async getAllProducts(
+    page: number = 1,
+    limit: number = 4,
+    q: string = ""
+  ) {
     const skip = (page - 1) * limit;
 
     const products = await this.collection()
-      .find({})
+      .find({ name: { $regex: q, $options: "i" } })
       .skip(skip)
       .limit(limit)
       .toArray();
 
-    const totalData = await this.collection().countDocuments();
+    const totalData = await this.collection().countDocuments({
+      name: { $regex: q, $options: "i" },
+    });
     const totalPages = Math.ceil(totalData / limit);
 
     const metadata = {

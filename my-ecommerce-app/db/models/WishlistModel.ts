@@ -64,6 +64,17 @@ class WishlistModel {
     const wishlistItems = await this.collection().aggregate(agg).toArray();
     return wishlistItems;
   }
+
+  static async getWishlistItemById(wishlistId: string) {
+    const wishlistItem = await this.collection().findOne({
+      _id: new ObjectId(wishlistId),
+    });
+    return wishlistItem;
+  }
+
+  static async deleteWishlistItemById(wishlistId: string) {
+    await this.collection().deleteOne({ _id: new ObjectId(wishlistId) });
+  }
 }
 
 export default WishlistModel;

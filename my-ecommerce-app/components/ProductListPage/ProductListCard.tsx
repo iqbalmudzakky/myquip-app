@@ -7,6 +7,10 @@ import Swal from "sweetalert2";
 import { ProductType } from "@/types";
 
 export default function ProductListCard({ product }: { product: ProductType }) {
+  // const refetch = async () => {
+  //   await fetch("/api/product", { method: "GET" });
+  // };
+
   const handleAddToWishlist = async (productId: string) => {
     const res = await fetch("/api/wishlist", {
       method: "POST",
@@ -25,6 +29,7 @@ export default function ProductListCard({ product }: { product: ProductType }) {
         showConfirmButton: true,
       }).then(() => {
         window.location.reload();
+        // refetch();
       });
     } else {
       Swal.fire({

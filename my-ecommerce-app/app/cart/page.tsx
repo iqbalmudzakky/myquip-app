@@ -11,37 +11,6 @@ export default function CartPage() {
   const [showWishlist, setShowWishlist] = useState(true);
   const [products, setProducts] = useState<WishlistType[]>([]);
 
-  // Dummy data - ganti dengan data dari API nanti
-  // const wishlistProduct = [
-  //   {
-  //     _id: "1",
-  //     name: "Ultra™ Next Generation Smart Sonic Electric Toothbrush",
-  //     slug: "ultra-next-generation-smart-sonic",
-  //     price: 100,
-  //     thumbnail:
-  //       "https://www.getquip.com/cdn/shop/files/2501_MKT_Ultra_PDP_ProductImg_Hero_Dusk_1.jpg?width=600",
-  //     excerpt:
-  //       "Powerful. Personal. Designed with a first-of-its-kind brush pod refill.",
-  //   },
-  //   {
-  //     _id: "2",
-  //     name: "Smart Electric Toothbrush",
-  //     slug: "smart-electric-toothbrush",
-  //     price: 45,
-  //     thumbnail:
-  //       "https://www.getquip.com/cdn/shop/files/2501_MKT_Smart_PDP_ProductImg_Hero_Slate_1.jpg?width=600",
-  //     excerpt: "Sonic vibrations, smart timer, and premium design.",
-  //   },
-  //   {
-  //     _id: "3",
-  //     name: "Electric Toothbrush Set",
-  //     slug: "electric-toothbrush-set",
-  //     price: 35,
-  //     thumbnail:
-  //       "https://www.getquip.com/cdn/shop/files/2501_MKT_Electric_PDP_ProductImg_Hero_Copper_1.jpg?width=600",
-  //     excerpt: "Complete set with refills and travel case.",
-  //   },
-  // ];
   const fetchWishlist = async () => {
     const res = await fetch("/api/wishlist");
     if (!res.ok) {
@@ -64,6 +33,42 @@ export default function CartPage() {
     };
     loadWishlist();
   }, []);
+
+  const handleDeleteWishlistItem = async (wishlistId: string) => {
+    Swal.fire({
+      title: "Are you sure?",
+      text: "Do you want to remove this item from your wishlist?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#2563EB",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, delete it!",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        const res = await fetch(`/api/wishlist/${wishlistId}`, {
+          method: "DELETE",
+        });
+        if (res.ok) {
+          setProducts(products.filter((item) => item._id !== wishlistId));
+          const result = await res.json();
+          Swal.fire({
+            icon: "success",
+            title: "Deleted",
+            text: result.message,
+            confirmButtonColor: "#2563EB",
+          });
+        } else {
+          const err = await res.json();
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: err.message || "Failed to delete item",
+            confirmButtonColor: "#2563EB",
+          });
+        }
+      }
+    });
+  };
 
   return (
     <>
@@ -173,8 +178,7 @@ export default function CartPage() {
                             <button
                               className="text-gray-400 hover:text-red-500 transition-colors ml-4"
                               onClick={() => {
-                                // Handle remove from wishlist
-                                console.log("Remove from wishlist:", item._id);
+                                handleDeleteWishlistItem(item._id);
                               }}
                             >
                               <i className="fas fa-times text-xl" />

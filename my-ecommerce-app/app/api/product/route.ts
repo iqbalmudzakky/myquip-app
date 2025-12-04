@@ -8,6 +8,7 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
     const page = parseInt(searchParams.get("page") || "1");
     const limit = parseInt(searchParams.get("limit") || "4");
+    const q = searchParams.get("q") || "";
 
     // get user login wishlist data
     const userId = request.headers.get("x-user-id") as string;
@@ -16,7 +17,7 @@ export async function GET(request: NextRequest) {
     const wishlist = await WishlistModel.getWishlistByUserId(userId);
     // console.log("🚀 ~ GET ~ wishlist:", wishlist);
 
-    const products = await ProducModel.getAllProducts(page, limit);
+    const products = await ProducModel.getAllProducts(page, limit, q);
     // console.log("🚀 ~ GET ~ products:", products);
 
     // Add wishlist status to each product

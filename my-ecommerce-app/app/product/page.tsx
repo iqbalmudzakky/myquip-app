@@ -11,18 +11,21 @@ export default function ProductPage() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  // bantu saya aplikasikan fungsi search
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Fetch initial data
   useEffect(() => {
-    fetchProducts(1);
-  }, []);
+    fetchProducts(1, searchQuery);
+  }, [searchQuery]);
 
-  const fetchProducts = async (pageNum: number) => {
+  const fetchProducts = async (pageNum: number, searchQuery: string) => {
     try {
       setIsLoading(true);
 
-      const response = await fetch(`/api/product?page=${pageNum}&limit=3`);
-
+      const response = await fetch(
+        `/api/product?page=${pageNum}&limit=3&q=${searchQuery}`
+      );
       const data = await response.json();
 
       if (pageNum === 1) {
@@ -42,7 +45,7 @@ export default function ProductPage() {
 
   const fetchMoreData = () => {
     if (!isLoading) {
-      fetchProducts(page + 1);
+      fetchProducts(page + 1, searchQuery);
     }
   };
 
@@ -78,6 +81,8 @@ export default function ProductPage() {
                     id="searchInput"
                     placeholder="Search products..."
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-quip-blue focus:border-transparent"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                   />
                   <i className="fas fa-search absolute right-3 top-3 text-gray-400" />
                 </div>
@@ -256,13 +261,13 @@ export default function ProductPage() {
                   <p className="text-gray-600 mt-2">Loading ...</p>
                 </div>
               }
-              endMessage={
-                <div className="col-span-full text-center py-8">
-                  <p className="text-gray-600">
-                    <b>You have seen all products!</b>
-                  </p>
-                </div>
-              }
+              // endMessage={
+              //   <div className="col-span-full text-center py-8">
+              //     <p className="text-gray-600">
+              //       <b>You have seen all products!</b>
+              //     </p>
+              //   </div>
+              // }
             >
               <div
                 id="productsGrid"
@@ -275,7 +280,7 @@ export default function ProductPage() {
             </InfiniteScroll>
 
             {/* No Results */}
-            {/* {products.length === 0 && !isLoading && (
+            {products.length === 0 && !isLoading && (
               <div id="noResults" className="text-center py-12">
                 <i className="fas fa-search text-6xl text-gray-300 mb-4" />
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
@@ -285,7 +290,7 @@ export default function ProductPage() {
                   Try adjusting your filters or search terms
                 </p>
               </div>
-            )} */}
+            )}
           </main>
         </div>
       </div>
