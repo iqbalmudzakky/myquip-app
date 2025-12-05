@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account - My Quip</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "quip-blue": "#2D5C8F",
+              "quip-teal": "#00A896",
+              "quip-gray": "#F7F7F7",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-white min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <a
+              href="index.html"
+              class="text-2xl font-bold tracking-tight text-quip-blue"
+            >
+              My Quip
+            </a>
+          </div>
+          <!-- Navigation -->
+          <nav class="hidden md:flex items-center space-x-6">
+            <a
+              href="collections.html"
+              class="text-sm font-medium text-gray-600 hover:text-quip-blue"
+              >Shop</a
+            >
+            <a
+              href="#"
+              class="text-sm font-medium text-gray-600 hover:text-quip-blue"
+              >Refills</a
+            >
+            <a
+              href="#"
+              class="text-sm font-medium text-gray-600 hover:text-quip-blue"
+              >Learn</a
+            >
+            <a
+              href="#"
+              class="text-sm font-medium text-gray-600 hover:text-quip-blue"
+              >About</a
+            >
+          </nav>
+          <!-- Right Section -->
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-search text-lg"></i>
+            </button>
+            <a href="login.html" class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-user text-lg"></i>
+            </a>
+            <button class="text-gray-600 hover:text-quip-blue relative">
+              <i class="fas fa-heart text-lg"></i>
+            </button>
+            <a
+              href="cart.html"
+              class="text-gray-600 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex bg-white">
+      <!-- Left Side - Image -->
+      <div class="hidden lg:flex lg:w-1/2 bg-white items-center justify-center">
+        <img
+          src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800&h=1000&fit=crop"
+          alt="Person brushing teeth"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Right Side - Form -->
+      <div
+        class="w-full lg:w-1/2 flex items-start justify-center bg-white px-6 py-12"
+      >
+        <div class="w-full max-w-md">
+          <!-- Form Header -->
+          <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">
+              Create Account
+            </h1>
+          </div>
+
+          <!-- Registration Form -->
+          <form class="space-y-6">
+            <!-- First Name -->
+            <div>
+              <label
+                for="firstName"
+                class="block text-sm font-medium text-gray-900 mb-2"
+              >
+                First Name
+              </label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:border-transparent transition-colors"
+                required
+              />
+            </div>
+
+            <!-- Last Name -->
+            <div>
+              <label
+                for="lastName"
+                class="block text-sm font-medium text-gray-900 mb-2"
+              >
+                Last Name
+              </label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:border-transparent transition-colors"
+                required
+              />
+            </div>
+
+            <!-- Email Address -->
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-medium text-gray-900 mb-2"
+              >
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:border-transparent transition-colors"
+                required
+              />
+            </div>
+
+            <!-- Password -->
+            <div>
+              <label
+                for="password"
+                class="block text-sm font-medium text-gray-900 mb-2"
+              >
+                Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg text-base text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:border-transparent transition-colors"
+                required
+              />
+              <p class="mt-2 text-xs text-gray-600">
+                Password must be at least 5 characters
+              </p>
+            </div>
+
+            <!-- Subscribe Checkbox -->
+            <div class="flex items-start">
+              <div class="flex items-center h-5 mt-1">
+                <input
+                  id="subscribe"
+                  name="subscribe"
+                  type="checkbox"
+                  class="w-4 h-4 border-2 border-gray-300 rounded text-quip-blue focus:ring-0 focus:ring-offset-0"
+                />
+              </div>
+              <div class="ml-3">
+                <label
+                  for="subscribe"
+                  class="text-sm font-medium text-gray-600"
+                >
+                  Subscribe to our emails!
+                </label>
+              </div>
+            </div>
+
+            <!-- Create Account Button -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full bg-quip-blue hover:bg-blue-700 text-white font-medium text-base py-3.5 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-quip-blue focus:ring-offset-2"
+              >
+                Create account
+              </button>
+            </div>
+          </form>
+
+          <!-- Login Link -->
+          <div class="mt-8 text-center">
+            <p class="text-sm text-gray-600">
+              Already have an account?
+              <a
+                href="login.html"
+                class="font-semibold text-quip-blue hover:text-blue-700 underline"
+              >
+                Log in
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <footer class="bg-gray-900 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">My Quip</h3>
+            <p class="text-gray-400 text-sm">
+              Simple, affordable oral care designed to make good habits easy.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Shop</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="collections.html" class="hover:text-white"
+                  >Electric Toothbrushes</a
+                >
+              </li>
+              <li><a href="#" class="hover:text-white">Refills</a></li>
+              <li><a href="#" class="hover:text-white">Accessories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Support</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">FAQ</a></li>
+              <li><a href="#" class="hover:text-white">Contact Us</a></li>
+              <li><a href="#" class="hover:text-white">Warranty</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Company</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Reviews</a></li>
+              <li><a href="#" class="hover:text-white">Sustainability</a></li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400"
+        >
+          <p>&copy; 2024 My Quip. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

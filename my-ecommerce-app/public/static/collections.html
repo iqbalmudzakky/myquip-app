@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electric Toothbrushes - My Quip</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "quip-blue": "#2D5C8F",
+              "quip-teal": "#00A896",
+              "quip-gray": "#F7F7F7",
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="shrink-0">
+            <a href="index.html" class="text-2xl font-bold text-quip-blue"
+              >My Quip</a
+            >
+          </div>
+
+          <!-- Main Navigation -->
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="collections.html"
+              class="text-gray-900 hover:text-quip-blue px-3 py-2 text-sm font-medium border-b-2 border-quip-blue"
+              >Shop</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Refills</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >Learn</a
+            >
+            <a
+              href="#"
+              class="text-gray-600 hover:text-quip-blue px-3 py-2 text-sm font-medium"
+              >About</a
+            >
+          </div>
+
+          <!-- Right Icons -->
+          <div class="flex items-center space-x-4">
+            <button class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-search text-lg"></i>
+            </button>
+            <a href="login.html" class="text-gray-600 hover:text-quip-blue">
+              <i class="fas fa-user text-lg"></i>
+            </a>
+            <button
+              id="wishlistBtn"
+              class="text-gray-600 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-heart text-lg"></i>
+              <span
+                id="wishlistCount"
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 text-center leading-5 hidden"
+                >0</span
+              >
+            </button>
+            <a
+              href="cart.html"
+              class="text-gray-600 hover:text-quip-blue relative"
+            >
+              <i class="fas fa-shopping-cart text-lg"></i>
+              <span
+                class="absolute -top-2 -right-2 bg-quip-teal text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                >0</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-quip-gray py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center text-sm text-gray-600">
+          <a href="index.html" class="hover:text-quip-blue">Home</a>
+          <i class="fas fa-chevron-right mx-2 text-xs"></i>
+          <span class="text-gray-900">Electric Toothbrushes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Sidebar Filters -->
+        <aside class="lg:w-64 shrink-0">
+          <div class="bg-white rounded-lg p-6 sticky top-24">
+            <h2 class="text-lg font-semibold mb-4">Filters</h2>
+
+            <!-- Search Filter -->
+            <div class="mb-6">
+              <label class="block text-sm font-medium text-gray-700 mb-2"
+                >Search</label
+              >
+              <div class="relative">
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search products..."
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-quip-blue focus:border-transparent"
+                />
+                <i
+                  class="fas fa-search absolute right-3 top-3 text-gray-400"
+                ></i>
+              </div>
+            </div>
+
+            <!-- Price Range -->
+            <div class="mb-6">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">
+                Price Range
+              </h3>
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="price-filter rounded text-quip-blue focus:ring-quip-blue"
+                    data-min="0"
+                    data-max="50"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Under $50</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="price-filter rounded text-quip-blue focus:ring-quip-blue"
+                    data-min="50"
+                    data-max="100"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">$50 - $100</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="price-filter rounded text-quip-blue focus:ring-quip-blue"
+                    data-min="100"
+                    data-max="999"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Over $100</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Color Filter -->
+            <div class="mb-6">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">Color</h3>
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="color-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="slate"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Slate</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="color-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="copper"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Copper</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="color-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="black"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Black</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="color-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="white"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">White</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="color-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="pink"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Pink</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="mb-6">
+              <h3 class="text-sm font-medium text-gray-900 mb-3">Features</h3>
+              <div class="space-y-2">
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="feature-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="smart"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Smart Brushing</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="feature-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="rechargeable"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Rechargeable</span>
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="checkbox"
+                    class="feature-filter rounded text-quip-blue focus:ring-quip-blue"
+                    value="travel"
+                  />
+                  <span class="ml-2 text-sm text-gray-700">Travel Case</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button
+              id="resetFilters"
+              class="w-full bg-gray-200 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors text-sm font-medium"
+            >
+              Reset Filters
+            </button>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="flex-1">
+          <!-- Header with Sort -->
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h1 class="text-3xl font-bold text-gray-900">
+                Electric Toothbrushes
+              </h1>
+              <p class="text-gray-600 mt-1" id="productCount">
+                Showing all products
+              </p>
+            </div>
+            <div>
+              <label class="text-sm text-gray-700 mr-2">Sort by:</label>
+              <select
+                id="sortSelect"
+                class="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-quip-blue focus:border-transparent"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div
+            id="productsGrid"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <!-- Products will be loaded here by JavaScript -->
+          </div>
+
+          <!-- Loading Indicator (for infinite scroll) -->
+          <div id="loadingIndicator" class="text-center py-8 hidden">
+            <div
+              class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-gray-300 border-t-quip-blue"
+            ></div>
+            <p class="text-gray-600 mt-2">Loading more products...</p>
+          </div>
+
+          <!-- No Results -->
+          <div id="noResults" class="text-center py-12 hidden">
+            <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">
+              No products found
+            </h3>
+            <p class="text-gray-600">
+              Try adjusting your filters or search terms
+            </p>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4">My Quip</h3>
+            <p class="text-gray-400 text-sm">
+              Simple, affordable oral care designed to make good habits easy.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Shop</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>
+                <a href="collections.html" class="hover:text-white"
+                  >Electric Toothbrushes</a
+                >
+              </li>
+              <li><a href="#" class="hover:text-white">Refills</a></li>
+              <li><a href="#" class="hover:text-white">Accessories</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Support</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">FAQ</a></li>
+              <li><a href="#" class="hover:text-white">Contact Us</a></li>
+              <li><a href="#" class="hover:text-white">Warranty</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Company</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Reviews</a></li>
+              <li><a href="#" class="hover:text-white">Sustainability</a></li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400"
+        >
+          <p>&copy; 2024 My Quip. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Sample product data (in production, this would come from db_dummy.json via API)
+      const products = [
+        {
+          id: 1,
+          name: "Smart Electric Toothbrush - Slate",
+          slug: "smart-electric-toothbrush-slate",
+          price: 40,
+          color: "slate",
+          features: ["smart", "rechargeable", "travel"],
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/slate.jpg",
+          hoverImage:
+            "https://cdn.sanity.io/images/v07k2ft6/production/slate-hover.jpg",
+        },
+        {
+          id: 2,
+          name: "Smart Electric Toothbrush - Copper",
+          slug: "smart-electric-toothbrush-copper",
+          price: 40,
+          color: "copper",
+          features: ["smart", "rechargeable", "travel"],
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/copper.jpg",
+          hoverImage:
+            "https://cdn.sanity.io/images/v07k2ft6/production/copper-hover.jpg",
+        },
+        {
+          id: 3,
+          name: "Smart Electric Toothbrush - Black",
+          slug: "smart-electric-toothbrush-black",
+          price: 40,
+          color: "black",
+          features: ["smart", "rechargeable", "travel"],
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/black.jpg",
+          hoverImage:
+            "https://cdn.sanity.io/images/v07k2ft6/production/black-hover.jpg",
+        },
+        {
+          id: 4,
+          name: "Electric Toothbrush - White",
+          slug: "electric-toothbrush-white",
+          price: 25,
+          color: "white",
+          features: ["rechargeable"],
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/white.jpg",
+          hoverImage:
+            "https://cdn.sanity.io/images/v07k2ft6/production/white-hover.jpg",
+        },
+        {
+          id: 5,
+          name: "Electric Toothbrush - Pink",
+          slug: "electric-toothbrush-pink",
+          price: 25,
+          color: "pink",
+          features: ["rechargeable"],
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/pink.jpg",
+          hoverImage:
+            "https://cdn.sanity.io/images/v07k2ft6/production/pink-hover.jpg",
+        },
+        {
+          id: 6,
+          name: "Kids Electric Toothbrush",
+          slug: "kids-electric-toothbrush",
+          price: 25,
+          color: "white",
+          features: ["rechargeable"],
+          thumbnail:
+            "https://cdn.sanity.io/images/v07k2ft6/production/kids.jpg",
+          hoverImage:
+            "https://cdn.sanity.io/images/v07k2ft6/production/kids-hover.jpg",
+        },
+      ];
+
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      let filteredProducts = [...products];
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        renderProducts(filteredProducts);
+        updateWishlistCount();
+        setupEventListeners();
+      });
+
+      function setupEventListeners() {
+        // Search
+        document
+          .getElementById("searchInput")
+          .addEventListener("input", applyFilters);
+
+        // Sort
+        document
+          .getElementById("sortSelect")
+          .addEventListener("change", handleSort);
+
+        // Filters
+        document
+          .querySelectorAll(".price-filter, .color-filter, .feature-filter")
+          .forEach((filter) => {
+            filter.addEventListener("change", applyFilters);
+          });
+
+        // Reset
+        document
+          .getElementById("resetFilters")
+          .addEventListener("click", resetFilters);
+
+        // Wishlist button in nav
+        document.getElementById("wishlistBtn").addEventListener("click", () => {
+          window.location.href = "cart.html?tab=wishlist";
+        });
+
+        // Infinite scroll placeholder
+        window.addEventListener("scroll", () => {
+          if (
+            window.innerHeight + window.scrollY >=
+            document.body.offsetHeight - 500
+          ) {
+            // This is where infinite scroll would trigger
+            // For now, it's just a placeholder
+          }
+        });
+      }
+
+      function applyFilters() {
+        const searchTerm = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const selectedPrices = Array.from(
+          document.querySelectorAll(".price-filter:checked")
+        );
+        const selectedColors = Array.from(
+          document.querySelectorAll(".color-filter:checked")
+        ).map((cb) => cb.value);
+        const selectedFeatures = Array.from(
+          document.querySelectorAll(".feature-filter:checked")
+        ).map((cb) => cb.value);
+
+        filteredProducts = products.filter((product) => {
+          // Search filter
+          const matchesSearch =
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.slug.toLowerCase().includes(searchTerm);
+
+          // Price filter
+          let matchesPrice = selectedPrices.length === 0;
+          if (selectedPrices.length > 0) {
+            matchesPrice = selectedPrices.some((priceFilter) => {
+              const min = parseFloat(priceFilter.dataset.min);
+              const max = parseFloat(priceFilter.dataset.max);
+              return product.price >= min && product.price <= max;
+            });
+          }
+
+          // Color filter
+          const matchesColor =
+            selectedColors.length === 0 ||
+            selectedColors.includes(product.color);
+
+          // Feature filter
+          let matchesFeatures = selectedFeatures.length === 0;
+          if (selectedFeatures.length > 0) {
+            matchesFeatures = selectedFeatures.every((feature) =>
+              product.features.includes(feature)
+            );
+          }
+
+          return (
+            matchesSearch && matchesPrice && matchesColor && matchesFeatures
+          );
+        });
+
+        renderProducts(filteredProducts);
+      }
+
+      function handleSort() {
+        const sortValue = document.getElementById("sortSelect").value;
+
+        switch (sortValue) {
+          case "price-low":
+            filteredProducts.sort((a, b) => a.price - b.price);
+            break;
+          case "price-high":
+            filteredProducts.sort((a, b) => b.price - a.price);
+            break;
+          case "name-asc":
+            filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case "name-desc":
+            filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+          default:
+            // Featured - reset to original order
+            filteredProducts = products.filter((p) =>
+              filteredProducts.find((fp) => fp.id === p.id)
+            );
+        }
+
+        renderProducts(filteredProducts);
+      }
+
+      function resetFilters() {
+        document.getElementById("searchInput").value = "";
+        document
+          .querySelectorAll(".price-filter, .color-filter, .feature-filter")
+          .forEach((cb) => (cb.checked = false));
+        document.getElementById("sortSelect").value = "featured";
+        filteredProducts = [...products];
+        renderProducts(filteredProducts);
+      }
+
+      function renderProducts(productsToRender) {
+        const grid = document.getElementById("productsGrid");
+        const noResults = document.getElementById("noResults");
+        const productCount = document.getElementById("productCount");
+
+        if (productsToRender.length === 0) {
+          grid.innerHTML = "";
+          noResults.classList.remove("hidden");
+          productCount.textContent = "No products found";
+          return;
+        }
+
+        noResults.classList.add("hidden");
+        productCount.textContent = `Showing ${productsToRender.length} product${
+          productsToRender.length !== 1 ? "s" : ""
+        }`;
+
+        grid.innerHTML = productsToRender
+          .map((product) => {
+            const isInWishlist = wishlist.includes(product.id);
+            return `
+                    <div class="group bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                        <a href="product-detail.html?slug=${
+                          product.slug
+                        }" class="block relative overflow-hidden">
+                            <img src="${product.thumbnail}" alt="${
+              product.name
+            }" class="w-full h-80 object-cover group-hover:opacity-0 transition-opacity duration-300">
+                            <img src="${product.hoverImage}" alt="${
+              product.name
+            }" class="w-full h-80 object-cover absolute top-0 left-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        </a>
+                        <div class="p-4">
+                            <a href="product-detail.html?slug=${product.slug}">
+                                <h3 class="font-semibold text-gray-900 mb-2 hover:text-quip-blue">${
+                                  product.name
+                                }</h3>
+                            </a>
+                            <div class="flex items-center justify-between">
+                                <p class="text-xl font-bold text-gray-900">$${
+                                  product.price
+                                }</p>
+                                <button onclick="toggleWishlist(${
+                                  product.id
+                                }); event.preventDefault();" class="wishlist-btn p-2 rounded-full hover:bg-gray-100 transition-colors">
+                                    <i class="fa${
+                                      isInWishlist ? "s" : "r"
+                                    } fa-heart text-xl ${
+              isInWishlist ? "text-red-500" : "text-gray-400"
+            }"></i>
+                                </button>
+                            </div>
+                            <a href="product-detail.html?slug=${
+                              product.slug
+                            }" class="mt-4 block w-full bg-quip-blue text-white text-center py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      function toggleWishlist(productId) {
+        const index = wishlist.indexOf(productId);
+        if (index > -1) {
+          wishlist.splice(index, 1);
+        } else {
+          wishlist.push(productId);
+        }
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        updateWishlistCount();
+        renderProducts(filteredProducts);
+      }
+
+      function updateWishlistCount() {
+        const count = wishlist.length;
+        const badge = document.getElementById("wishlistCount");
+        if (count > 0) {
+          badge.textContent = count;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+    </script>
+  </body>
+</html>

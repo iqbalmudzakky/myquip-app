@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-quip-blue: #2d5c8f;
+  --color-quip-teal: #00a896;
+  --color-quip-gray: #f7f7f7;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
