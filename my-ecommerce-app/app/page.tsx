@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Image from "next/image";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -10,9 +12,12 @@ export default async function HomePage() {
 
   // fething data from api route
   const cookieStore = await cookies();
-  const dataFetch = await fetch("http://localhost:3000/api/product", {
-    headers: { Cookie: cookieStore.toString() },
-  });
+  const dataFetch = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/product`,
+    {
+      headers: { Cookie: cookieStore.toString() },
+    }
+  );
   if (!dataFetch.ok) {
     error = true;
   }

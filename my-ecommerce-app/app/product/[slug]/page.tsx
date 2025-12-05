@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Image from "next/image";
 import { cookies } from "next/headers";
 
@@ -16,7 +18,7 @@ export async function generateMetadata({
   // fetch post information
   const cookieStore = await cookies();
   const product: ProductType = await fetch(
-    `http://localhost:3000/api/product/${slug}`,
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/product/${slug}`,
     {
       headers: { Cookie: cookieStore.toString() },
     }
@@ -36,9 +38,12 @@ export default async function DetailPage({
   const { slug } = await params;
 
   const cookieStore = await cookies();
-  const res = await fetch(`http://localhost:3000/api/product/${slug}`, {
-    headers: { Cookie: cookieStore.toString() },
-  });
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/product/${slug}`,
+    {
+      headers: { Cookie: cookieStore.toString() },
+    }
+  );
   if (!res.ok) {
     return <div>Product not found</div>;
   }

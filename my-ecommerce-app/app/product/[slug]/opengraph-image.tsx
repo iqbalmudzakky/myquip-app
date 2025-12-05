@@ -15,7 +15,7 @@ export default async function Image({ params }: { params: { slug: string } }) {
 
   // fetch post information
   const product: ProductType = await fetch(
-    `http://localhost:3000/api/product/${slug}`
+    `${process.env.NEXT_PUBLIC_BASE_URL}/api/product/${slug}`
   ).then((res) => res.json());
 
   return new ImageResponse(

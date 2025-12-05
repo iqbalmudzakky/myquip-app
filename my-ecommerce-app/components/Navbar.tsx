@@ -11,9 +11,12 @@ export default async function Navbar() {
   // fetch user wishlist data if signed in
   let products: WishlistType[] = [];
   if (isSignedIn) {
-    const res = await fetch("http://localhost:3000/api/wishlist", {
-      headers: { Cookie: cookieStore.toString() },
-    });
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/wishlist`,
+      {
+        headers: { Cookie: cookieStore.toString() },
+      }
+    );
     const data = await res.json();
     products = data || [];
   }
